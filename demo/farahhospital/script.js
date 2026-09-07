@@ -144,7 +144,6 @@
     }
 
     makeCarouselDots(document.querySelector('.tst-grid'),  '.tst');
-    makeCarouselDots(document.querySelector('.why-grid'),  '.why-card');
 
     /* ---- FAQ accordion ---- */
     document.querySelectorAll(".faq-q").forEach(function (q) {

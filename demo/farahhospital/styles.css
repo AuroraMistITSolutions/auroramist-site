@@ -129,18 +129,23 @@ section{position:relative}
 .hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding-top:70px;padding-bottom:70px}
 .hero h1 span{color:var(--teal)}
 .hero p{font-size:1.15rem;color:var(--ink);max-width:540px;margin:22px 0 30px}
+.hero-creds{font-family:"Poppins",sans-serif;font-weight:600;color:var(--teal);font-size:1rem;margin:14px 0 0!important}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-link{display:inline-block;margin-top:20px;color:var(--teal);font-weight:600;text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s}
+.hero-link:hover{border-color:var(--teal)}
 .hero-figure{position:relative}
-.hero-figure img{border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;object-fit:cover}
+.hero-figure::after{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:var(--radius-lg);background:linear-gradient(150deg,var(--teal),var(--rose));opacity:.14;z-index:-1}
+.hero-figure img{border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;border:5px solid #fff}
 .hero-badge{
   position:absolute;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
-  padding:14px 18px;display:flex;align-items:center;gap:12px;
+  padding:14px 18px;display:flex;align-items:center;gap:12px;max-width:min(78%,300px);
 }
 .hero-badge .hb-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--rose-soft);color:var(--rose);flex:none}
-.hero-badge strong{display:block;font-family:"Poppins",sans-serif;color:var(--navy);font-size:1.2rem;line-height:1}
+.hero-badge strong{display:block;font-family:"Poppins",sans-serif;color:var(--navy);font-size:1.2rem;line-height:1.1}
 .hero-badge small{color:var(--muted);font-size:.82rem}
 .hero-badge.b1{bottom:24px;left:-18px}
-.hero-badge.b2{top:24px;right:-12px}
+.hero-badge.b2{top:20px;right:-14px}
+.hero-badge.b2 strong{font-size:1rem}
 
 /* ---------- Trust strip ---------- */
 .trust{background:#fff;border-bottom:1px solid var(--line)}
@@ -182,14 +187,6 @@ section{position:relative}
 .card .c-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--teal);font-family:"Poppins",sans-serif;font-weight:600;font-size:.9rem}
 .card .c-link svg{width:16px;height:16px;transition:transform .2s}
 .card:hover .c-link svg{transform:translateX(4px)}
-
-/* ---------- Why-choose ---------- */
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.why-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
-.why-card img{height:200px;width:100%;object-fit:cover}
-.why-card .wc-body{padding:26px}
-.why-card h3{margin-bottom:10px}
-.why-card p{color:var(--muted);font-size:.95rem}
 
 /* ---------- Doctor highlight ---------- */
 .doctor{background:linear-gradient(140deg,var(--navy),#10404f);color:#fff;border-radius:var(--radius-lg);overflow:hidden}
@@ -455,12 +452,6 @@ section{position:relative}
   .tst-dot.active{background:var(--teal);transform:scale(1.25);width:22px;border-radius:4px}
   .cards{grid-template-columns:repeat(2,1fr)}
   .tst .tst{flex:0 0 calc(50% - 12px)}
-  .why-grid{
-    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
-    gap:16px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none
-  }
-  .why-grid::-webkit-scrollbar{display:none}
-  .why-card{flex:0 0 82%;scroll-snap-align:center;scroll-snap-stop:always}
   .tst{flex:0 0 85%;scroll-snap-align:center;scroll-snap-stop:always}
   .team-grid{grid-template-columns:repeat(3,1fr)}
   .trust .container{grid-template-columns:repeat(2,1fr);gap:18px}
@@ -487,12 +478,6 @@ section{position:relative}
   .tst-dot{width:8px;height:8px;border-radius:50%;background:var(--line);border:none;padding:0;cursor:pointer;transition:background .22s,transform .22s,width .22s}
   .tst-dot.active{background:var(--teal);transform:scale(1.25);width:22px;border-radius:4px}
   .cards,.team-grid{grid-template-columns:1fr}
-  .why-grid{
-    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
-    gap:16px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none
-  }
-  .why-grid::-webkit-scrollbar{display:none}
-  .why-card{flex:0 0 82%;scroll-snap-align:center;scroll-snap-stop:always}
   .tst{flex:0 0 85%;scroll-snap-align:center;scroll-snap-stop:always}
   .stats{grid-template-columns:1fr 1fr}
   .form-row{grid-template-columns:1fr}
@@ -557,6 +542,13 @@ section{position:relative}
 }
 
 
+/* ===== Mobile: left-align all section headings consistently ===== */
+@media (max-width:680px){
+  .section-head,.section-head.center{text-align:left;margin-left:0;margin-right:0;max-width:none}
+  .eyebrow.center{justify-content:flex-start}
+}
+
+
 /* ===== Mobile tweaks v4: top bar — phone line 1, hours + 24/7 line 2, no WhatsApp ===== */
 @media (max-width:680px){
   .topbar .container{height:auto;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:5px;column-gap:14px;padding-top:7px;padding-bottom:7px}
@@ -588,6 +580,19 @@ section{position:relative}
 }
 
 
+/* ===== Attention-grabbing pulse on floating call button ===== */
+@keyframes callPulse{
+  0%  {transform:scale(1);    box-shadow:0 8px 22px rgba(11,96,107,.45), 0 0 0 0 rgba(13,125,138,.6)}
+  70% {transform:scale(1.08); box-shadow:0 8px 22px rgba(11,96,107,.35), 0 0 0 18px rgba(13,125,138,0)}
+  100%{transform:scale(1);    box-shadow:0 8px 22px rgba(11,96,107,.35), 0 0 0 0 rgba(13,125,138,0)}
+}
+.wa-float2{animation:callPulse 1.6s ease-out infinite}
+.wa-float2:hover{transform:scale(1.12);animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .wa-float2{animation:none}
+}
+
+
 /* ===== Mobile tweaks v7: top bar — phone left + 24/7 right (line 1), hours centered (line 2) ===== */
 @media (max-width:680px){
   .topbar .container{justify-content:space-between;align-items:center;flex-wrap:wrap;column-gap:10px;row-gap:3px}
@@ -609,3 +614,145 @@ section{position:relative}
 
 /* ===== Mobile fix v9: kill horizontal scroll, fix off-canvas nav + bottom bar on Android ===== */
 html,body{overflow-x:clip;max-width:100%}
+
+
+/* ===== v10: critique fixes — credentials, featured service, journey, verified reviews, mobile bar ===== */
+
+/* Credential chips (About section) */
+.cred-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px}
+.cred-chip{display:inline-flex;align-items:center;gap:7px;background:var(--teal-soft);color:var(--teal-dark);font-family:"Poppins",sans-serif;font-weight:600;font-size:.82rem;padding:8px 14px;border-radius:50px}
+.cred-chip svg{width:16px;height:16px;flex:none}
+
+/* Featured (flagship) service card */
+.card.featured{border-color:var(--teal);box-shadow:0 12px 30px rgba(13,125,138,.14)}
+.card.featured .c-ico{background:var(--teal);color:#fff}
+.card-badge{position:absolute;top:14px;right:14px;background:var(--teal);color:#fff;font-family:"Poppins",sans-serif;font-weight:600;font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:50px;z-index:2}
+
+/* "Your journey" section */
+.journey-section{background:#fff}
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.journey-step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px}
+.journey-step .js-num{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;font-family:"Poppins",sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:16px}
+.journey-step h3{font-size:1.05rem;margin-bottom:8px}
+.journey-step p{color:var(--muted);font-size:.92rem}
+.journey-faq{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:36px;color:var(--navy);font-family:"Poppins",sans-serif;font-weight:600}
+
+/* Verified Google review tag on testimonials */
+.tst-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tst-top .stars{margin-bottom:0}
+.tst-verified{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.tst-verified svg{flex:none}
+
+/* Mobile sticky action bar */
+.mobile-bar{display:none}
+@keyframes mbPulse{0%,100%{box-shadow:0 0 0 0 rgba(13,125,138,0)}50%{box-shadow:0 0 0 5px rgba(13,125,138,.20)}}
+
+@media (max-width:980px){
+  /* keep flagship badge from crowding the compact mobile service rows */
+  .services-cards .card-badge{display:none}
+}
+@media (max-width:680px){
+  .mobile-bar{
+    display:flex;flex-direction:row;position:fixed;left:0;right:0;bottom:0;z-index:230;
+    background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.10);
+    padding:6px 8px;padding-bottom:calc(6px + env(safe-area-inset-bottom));gap:6px;align-items:stretch;
+  }
+  .mobile-bar .mb-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;font-size:.72rem;font-weight:600;color:var(--navy);text-decoration:none;font-family:"Poppins",sans-serif}
+  .mobile-bar .mb-item svg{width:22px;height:22px}
+  .mobile-bar .mb-book{background:var(--teal);color:#fff;border-radius:12px;flex:1.35;animation:mbPulse 2s ease-in-out infinite}
+  body{padding-bottom:72px}
+  /* avoid redundancy: floating buttons give way to the action bar on mobile */
+  .wa-float,.wa-float2{display:none}
+  /* journey stacks */
+  .journey{grid-template-columns:1fr 1fr;gap:12px}
+  .journey-step{padding:20px 16px}
+  .journey-step .js-num{width:36px;height:36px;font-size:1rem;margin-bottom:12px}
+}
+@media (max-width:480px){
+  .journey{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .mobile-bar .mb-book{animation:none}
+}
+
+
+/* ===== v11: fit hero + trust + promise band within one screen on desktop ===== */
+/* Top bar (42) + sticky header (79) + trust (~115) + promise band (~80) ≈ 316px of chrome;
+   the hero fills the remaining viewport so hero + trust + promise = one screen. */
+@media (min-width:981px){
+  .hero .container{
+    min-height:calc(100vh - 340px);
+    padding-top:22px;
+    padding-bottom:22px;
+    align-items:center;
+  }
+  /* tighten the copy so the left column stays within the shorter hero */
+  .hero p{margin:16px 0 22px}
+  .hero-creds-chips{margin-top:16px}
+  .hero-link{margin-top:14px}
+  .hero-figure img{
+    max-height:min(calc(100vh - 440px), 430px);
+  }
+}
+
+
+/* ===== v12: ethical promise band + hero credential chips ===== */
+.promise{background:linear-gradient(135deg,var(--navy),#10404f);color:#fff}
+.promise .container{display:flex;align-items:center;gap:18px;padding-top:16px;padding-bottom:16px}
+.promise-ico{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none;color:#fff}
+.promise-ico svg{width:24px;height:24px}
+.promise-label{display:inline-block;font-family:"Poppins",sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.promise-copy p{color:#eaf4f4;font-size:1rem;line-height:1.45;max-width:900px;margin:0}
+/* highlighted, gently glowing "Islamic principles" pill */
+.hl-islamic{
+  display:inline-block;
+  padding:1px 12px;
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:600;
+  white-space:nowrap;
+  animation:hlGlow 2.4s ease-in-out infinite;
+}
+@keyframes hlGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(201,162,75,.55)}
+  50%{box-shadow:0 0 0 7px rgba(201,162,75,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hl-islamic{animation:none}
+}
+
+/* Hero credential chips */
+.hero-creds-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+
+@media (max-width:680px){
+  .promise .container{align-items:flex-start;gap:16px;padding-top:24px;padding-bottom:24px}
+  .promise-ico{width:44px;height:44px;border-radius:12px}
+  .promise-ico svg{width:22px;height:22px}
+  .promise-copy p{font-size:.98rem}
+  .hero-creds-chips{margin-top:18px}
+}
+
+
+/* ===== v13: full-width natural hero image + compact top on mobile ===== */
+@media (max-width:680px){
+  /* full-width image at its own natural height — no crop */
+  .hero-figure img{aspect-ratio:auto;height:auto;max-height:none;object-fit:contain;border:0}
+  .hero-figure::after{display:none}
+  /* trim the chrome so hero + trust + promise clear the fold on as many phones as possible */
+  .nav{height:64px}
+  .hero .container{padding-top:0;padding-bottom:14px;gap:14px}
+  .hero h1{font-size:1.72rem;line-height:1.15}
+  .hero-creds{margin:8px 0 0!important;font-size:.92rem}
+  .hero p{margin:10px 0 16px;font-size:1rem}
+  .hero-cta{gap:10px}
+  /* drop the secondary chips + link on phones; the MBBS/DGO creds line stays */
+  .hero-creds-chips,.hero-link{display:none}
+  .promise .container{gap:12px;padding-top:12px;padding-bottom:12px}
+  .promise-copy p{font-size:.94rem;line-height:1.4}
+}
+/* on shorter phones, drop the hero paragraph so all three still fit */
+@media (max-width:680px) and (max-height:760px){
+  .hero p{display:none}
+  .hero-creds{margin-top:6px!important}
+}
