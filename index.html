@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AuroraMist IT Solutions | Websites That Bring Home Service Businesses More Jobs</title>
-<meta name="description" content="AuroraMist builds and manages modern websites for home service businesses in Ohio & Texas. Get found on Google, capture more leads, one flat monthly price. Free website audit.">
+<meta name="description" content="AuroraMist builds and manages modern websites for home service businesses in Ohio & Texas. Get found on Google, never miss a call, plans from $149/month. Free website audit.">
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="canonical" href="https://auroramist.co/">
@@ -16,14 +16,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AuroraMist IT Solutions">
 <meta property="og:title" content="AuroraMist IT Solutions | Websites That Bring Home Service Businesses More Jobs">
-<meta property="og:description" content="AuroraMist builds and manages modern websites for home service businesses in Ohio & Texas. Get found on Google, capture more leads, one flat monthly price. Free website audit.">
+<meta property="og:description" content="AuroraMist builds and manages modern websites for home service businesses in Ohio & Texas. Get found on Google, never miss a call, plans from $149/month. Free website audit.">
 <meta property="og:url" content="https://auroramist.co/">
 <meta property="og:image" content="https://auroramist.co/favicon-512.png">
 
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AuroraMist IT Solutions | Websites for Home Service Businesses">
-<meta name="twitter:description" content="Modern websites built and managed for home service businesses — one flat monthly price. Free website audit.">
+<meta name="twitter:description" content="Modern websites built and managed for home service businesses — plans from $149/month. Free website audit.">
 <meta name="twitter:image" content="https://auroramist.co/favicon-512.png">
 
 <!-- Warm the connection to Cal.com only (lightweight, no heavy download). The embed script
@@ -45,14 +45,14 @@
   "url": "https://auroramist.co/",
   "telephone": "+1-512-773-2866",
   "email": "farhan@auroramist.co",
-  "description": "AuroraMist IT Solutions builds and manages modern, mobile-friendly websites for home service businesses — plumbers, HVAC, electricians, roofers and landscapers — in Ohio and Texas. One flat monthly price, no setup fee, free website audit.",
-  "priceRange": "$$",
+  "description": "AuroraMist IT Solutions builds and manages modern, mobile-friendly websites for home service businesses — plumbers, HVAC, electricians, roofers and landscapers — in Ohio and Texas. Plans from $149/month, no setup fee, free website audit.",
+  "priceRange": "$149–$499 per month",
   "areaServed": [
     {"@type": "City", "name": "Toledo"},
     {"@type": "State", "name": "Ohio"},
     {"@type": "State", "name": "Texas"}
   ],
-  "serviceType": ["Website design", "Website management", "Local SEO", "Google Business Profile optimization"],
+  "serviceType": ["Website design", "Website management", "Local SEO", "Google Business Profile optimization", "Missed-call text-back", "Review management"],
   "founder": {"@type": "Person", "name": "Farhan Kazi"},
   "knowsAbout": ["Web design", "Local SEO", "Google Business Profile", "Lead generation for home service businesses"]
 }
@@ -139,6 +139,22 @@
   .price ul{text-align:left;max-width:340px;margin:0 auto 30px}
   .price li{list-style:none;display:flex;gap:10px;margin-bottom:10px;color:var(--ink);font-size:15.5px}
 
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 28px;display:flex;flex-direction:column}
+  .plan h3{font-size:20px;color:var(--navy)}
+  .plan .tag{color:var(--mute);font-size:14.5px;margin:4px 0 18px}
+  .plan .amt{font-size:44px;font-weight:700;color:var(--navy);letter-spacing:-1px;line-height:1.1}
+  .plan .amt span{font-size:17px;color:var(--mute);font-weight:600}
+  .plan ul{margin:22px 0 28px;flex:1}
+  .plan li{list-style:none;display:flex;gap:10px;margin-bottom:10px;color:var(--ink);font-size:15px;line-height:1.5}
+  .plan li.head{font-weight:700;color:var(--slate);font-size:14px}
+  .plan .btn{text-align:center;width:100%}
+  .plan.pop{border:2px solid var(--blue);box-shadow:0 18px 50px rgba(59,130,246,.18);transform:scale(1.04);z-index:1}
+  .plan .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 16px;border-radius:99px;white-space:nowrap}
+  .plan .guar{background:#ecfdf5;color:#065f46;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:-10px 0 22px}
+  .terms-row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:34px;color:var(--slate);font-size:14.5px;font-weight:600}
+  .terms-row span{display:flex;align-items:center;gap:7px}
+
   /* FAQ */
   .faq{max-width:720px;margin:0 auto}
   details{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px;background:#fff}
@@ -159,7 +175,8 @@
   .foot a{color:var(--slate);font-weight:600}
 
   @media(max-width:860px){
-    .g3,.steps,.why,.inc{grid-template-columns:1fr}
+    .g3,.steps,.why,.inc,.plans{grid-template-columns:1fr}
+    .plan.pop{transform:none;order:-1}
     .hero h1{font-size:34px}
     .hero p.sub{font-size:18px}
     h2{font-size:27px}
@@ -189,12 +206,13 @@
 <section class="hero">
   <div class="wrap">
     <h1>Your website should be bringing you jobs — <span class="hl">not collecting dust.</span></h1>
-    <p class="sub">AuroraMist builds and manages modern websites for home service businesses in Ohio &amp; Texas. Get found on Google, capture more leads, and look like the pro you are — for one flat monthly price.</p>
+    <p class="sub">AuroraMist builds and manages modern websites for home service businesses in Ohio &amp; Texas. Get found on Google, never miss a call, and look like the pro you are — plans from $149/month.</p>
     <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn">Get your free 15-minute audit</a>
-    <p class="micro">No contract to start. We'll show you exactly what's costing you customers.</p>
+    <p class="micro">Free mock-up of your new site before you pay a cent.</p>
     <div class="badges">
       <span><i class="dot"></i> Live in one week</span>
       <span><i class="dot"></i> No setup fee</span>
+      <span><i class="dot"></i> 30-day money-back</span>
       <span><i class="dot"></i> You always own your site</span>
     </div>
   </div>
@@ -217,14 +235,16 @@
   <div class="wrap">
     <p class="sec-tag">What you get</p>
     <h2>A complete online presence — handled for you</h2>
-    <p class="lead">One flat monthly price covers everything. No tech headaches, no surprise bills.</p>
+    <p class="lead">Every plan includes all of this. No tech headaches, no surprise bills.</p>
     <ul class="inc">
-      <li><span class="check">✓</span> A modern, mobile-first website built in your first week</li>
-      <li><span class="check">✓</span> Hosting, security, backups & domain — all managed</li>
-      <li><span class="check">✓</span> Lead capture: every form sends you an instant email + text</li>
-      <li><span class="check">✓</span> Google Business Profile setup so you show up locally</li>
-      <li><span class="check">✓</span> A monthly report of your visits, calls & leads</li>
-      <li><span class="check">✓</span> 24-hour support whenever you need a change</li>
+      <li><span class="check">✓</span> A custom, mobile-first website with a sticky call button</li>
+      <li><span class="check">✓</span> Hosting, security, backups &amp; domain — all managed, all yours</li>
+      <li><span class="check">✓</span> Google Business Profile setup + optimization, with a fresh post every week</li>
+      <li><span class="check">✓</span> Found on Google &amp; AI search: service + town pages, schema, directory listings</li>
+      <li><span class="check">✓</span> Missed-call text-back: miss a call, the customer gets a text right away</li>
+      <li><span class="check">✓</span> Instant text + email alert for every form lead</li>
+      <li><span class="check">✓</span> A monthly report of your calls &amp; leads</li>
+      <li><span class="check">✓</span> Same-day changes when you ask before 3pm</li>
     </ul>
   </div>
 </section>
@@ -254,8 +274,8 @@
         <p style="color:#7dd3fc;font-weight:600;margin-bottom:0">No other service at this price does that.</p>
       </div>
       <div class="stat">
-        <div class="big">$497<span style="font-size:18px">/mo</span></div>
-        <p>Everything included. No setup fee. Your website, your domain — always yours.</p>
+        <div class="big"><span style="font-size:18px">from </span>$149<span style="font-size:18px">/mo</span></div>
+        <p>No setup fee. Free mock-up first. Your website, your domain — always yours.</p>
       </div>
     </div>
   </div>
@@ -264,19 +284,63 @@
 <section class="alt" id="pricing">
   <div class="wrap">
     <p class="sec-tag">Simple pricing</p>
-    <h2>One price. Everything included.</h2>
-    <p class="lead">No setup fees. No long-term lock-in beyond a fair 6-month start.</p>
-    <div class="price">
-      <div class="amt">$497<span>/month</span></div>
-      <p class="terms">6-month minimum · no setup fee · cancel anytime after</p>
-      <ul>
-        <li><span class="check">✓</span> New website, built &amp; hosted</li>
-        <li><span class="check">✓</span> Lead capture + instant alerts</li>
-        <li><span class="check">✓</span> Google Business Profile setup</li>
-        <li><span class="check">✓</span> Monthly performance report</li>
-        <li><span class="check">✓</span> 24-hour support</li>
-      </ul>
-      <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn" style="width:100%">Start with a free audit</a>
+    <h2>Pick the plan that fits your shop</h2>
+    <p class="lead">No setup fee on any plan. See a free mock-up of your new site before you pay anything.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+        <p class="tag">Get found. Never miss a call.</p>
+        <div class="amt">$149<span>/month</span></div>
+        <ul>
+          <li><span class="check">✓</span> Custom website, hosting &amp; domain</li>
+          <li><span class="check">✓</span> Google Business Profile setup + weekly post</li>
+          <li><span class="check">✓</span> Found on Google &amp; AI search</li>
+          <li><span class="check">✓</span> Missed-call text-back</li>
+          <li><span class="check">✓</span> Instant alerts for form leads</li>
+          <li><span class="check">✓</span> Monthly calls &amp; leads report</li>
+          <li><span class="check">✓</span> Same-day changes (before 3pm)</li>
+        </ul>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn btn-ghost">Get my free mock-up</a>
+      </div>
+      <div class="plan pop">
+        <span class="ribbon">Most popular</span>
+        <h3>Pro</h3>
+        <p class="tag">More reviews. More booked jobs.</p>
+        <div class="amt">$249<span>/month</span></div>
+        <ul>
+          <li class="head">Everything in Starter, plus:</li>
+          <li><span class="check">✓</span> Automatic Google review requests after every job</li>
+          <li><span class="check">✓</span> We reply to every Google review</li>
+          <li><span class="check">✓</span> Booked-job report: see the jobs &amp; dollars your site won</li>
+          <li><span class="check">✓</span> Online booking + “Text us” button</li>
+          <li><span class="check">✓</span> Form leads get a text back in 60 seconds</li>
+          <li><span class="check">✓</span> Automatic follow-up for leads that don't book</li>
+          <li><span class="check">✓</span> Call tracking</li>
+        </ul>
+        <p class="guar">🛡️ <b>5 leads in 60 days</b>, or your 3rd month is free.</p>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn">Get my free mock-up</a>
+      </div>
+      <div class="plan">
+        <h3>Premium</h3>
+        <p class="tag">Your phone answered 24/7.</p>
+        <div class="amt">$499<span>/month</span></div>
+        <ul>
+          <li class="head">Everything in Pro, plus:</li>
+          <li><span class="check">✓</span> AI receptionist answers after hours &amp; weekends</li>
+          <li><span class="check">✓</span> 2 new SEO pages every month</li>
+          <li><span class="check">✓</span> Seasonal tune-up texts to past customers</li>
+          <li><span class="check">✓</span> Quote follow-up texts</li>
+          <li><span class="check">✓</span> Quarterly strategy call</li>
+        </ul>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn btn-ghost">Get my free mock-up</a>
+      </div>
+    </div>
+    <div class="terms-row">
+      <span><i class="dot"></i> No setup fee</span>
+      <span><i class="dot"></i> Free mock-up first</span>
+      <span><i class="dot"></i> 30-day money-back</span>
+      <span><i class="dot"></i> 3-month minimum, then cancel anytime</span>
+      <span><i class="dot"></i> You own your site &amp; domain</span>
     </div>
   </div>
 </section>
@@ -290,7 +354,10 @@
       <details open><summary>Do I own my website?</summary><p>Yes — always. The domain and the site are yours. If you ever leave, you keep everything.</p></details>
       <details><summary>What if I already have a website?</summary><p>We'll rebuild or improve it. Most of our clients come to us with an old site that isn't bringing in business.</p></details>
       <details><summary>How long until it's live?</summary><p>Within one week of starting. We move fast so you start getting value right away.</p></details>
-      <details><summary>Is there a setup fee?</summary><p>No. You pay one flat monthly price — that's it. No surprises.</p></details>
+      <details><summary>Is there a setup fee?</summary><p>No. You pay your monthly plan price — that's it. No surprises.</p></details>
+      <details><summary>Which plan should I pick?</summary><p>Most shops pick Pro. Starter gets you found and catches missed calls. Pro adds the things that win more jobs: more Google reviews, faster follow-up, and a report that shows the jobs and dollars your site brought in.</p></details>
+      <details><summary>How does the 60-day guarantee work?</summary><p>On Pro and Premium: if we don't bring you at least 5 leads in your first 60 days, your 3rd month is free. A lead is a call, text or form from your website or Google profile, or a missed caller who replies to our text. Our tracking counts them, and you see every one in your report.</p></details>
+      <details><summary>What if I don't like it?</summary><p>You see a free mock-up before you pay anything. After launch, if you're not happy in the first 30 days, you get your money back.</p></details>
       <details><summary>What areas do you serve?</summary><p>We're based in Ohio and Texas and serve home service businesses across both — and remotely anywhere in the US.</p></details>
     </div>
   </div>
