@@ -236,10 +236,6 @@
   .dots{display:none;justify-content:center;gap:7px;margin-top:16px}
   .dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25);transition:width 300ms var(--ease-out),background-color 300ms ease}
   .dots i.on{width:22px;background:var(--c,var(--teal))}
-  .replay{align-self:flex-end;margin-top:18px;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--body);color:var(--on-navy-2);background:rgba(255,255,255,.06);border:0;border-radius:99px;padding:8px 13px;cursor:pointer;transition:color 200ms ease,background-color 200ms ease,transform 160ms var(--ease-out)}
-  .replay:hover{color:#fff;background:rgba(255,255,255,.12)}
-  .replay:active{transform:scale(.96)}
-  .replay .i{width:14px;height:14px}
 
   /* google pack */
   .serp{background:#fff;color:#1f2933;border-radius:20px;padding:16px;max-width:560px;width:100%;margin:0 auto}
@@ -502,7 +498,6 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
-  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
   <symbol id="i-missed" viewBox="0 0 24 24"><path d="m16 2 6 6"/><path d="m22 2-6 6"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
@@ -618,7 +613,6 @@
               <li class="res you"><span class="rank">3</span><div><b>Your business</b><small><span class="st">★★★★★</span> · Open · Website</small></div><span class="call">Call</span></li>
             </ol>
           </div>
-          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
         </div>
 
         <div class="panel" role="tabpanel" id="p-text" aria-labelledby="t-text" data-demo="chat">
@@ -630,7 +624,6 @@
             <div class="bub in" data-step data-type="in">Perfect, see you then</div>
             <span class="booked" data-step><svg class="i"><use href="#i-check"/></svg> Booked</span>
           </div>
-          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
         </div>
 
         <div class="panel" role="tabpanel" id="p-book" aria-labelledby="t-book" data-demo="book">
@@ -643,7 +636,6 @@
             </div>
             <div class="book-msg"><svg class="i"><use href="#i-check"/></svg>Booked: Tue 9:00 AM · Water heater check</div>
           </div>
-          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
         </div>
 
         <div class="panel" role="tabpanel" id="p-rev" aria-labelledby="t-rev" data-demo="reviews">
@@ -656,7 +648,6 @@
               <div class="reply"><b>Reply from the owner:</b> Thanks so much, glad we could help!</div>
             </div>
           </div>
-          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
         </div>
 
         <div class="panel" role="tabpanel" id="p-ai" aria-labelledby="t-ai" data-demo="ai">
@@ -667,7 +658,6 @@
             <div class="ln"><span>AI</span><p>I can get someone out first thing. What's your address?</p></div>
             <div class="ln lead"><span>Sent</span><p>New lead texted to you</p></div>
           </div>
-          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
         </div>
 
         <div class="panel" role="tabpanel" id="p-rep" aria-labelledby="t-rep" data-demo="report">
@@ -687,7 +677,6 @@
             </svg>
             <div class="legend"><span><i style="background:var(--teal)"></i>Found you</span><span><i style="background:var(--blue)"></i>Calls</span><span><i style="background:var(--violet)"></i>Leads</span></div>
           </div>
-          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
         </div>
         <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
@@ -957,7 +946,6 @@
     panels[p.id]=p;
     if(!reduce){ p._play=makers[p.dataset.demo](p); }
     else if(p.dataset.demo==='report'||p.dataset.demo==='reviews'||p.dataset.demo==='book'){ p.classList.add('played'); p.querySelectorAll('.stars svg').forEach(function(s){s.classList.add('on')}); p.querySelectorAll('.rv,.reply,.book-msg').forEach(function(x){x.classList.add('on')}); var s=p.querySelector('[data-s]'); s&&s.classList.add('pick') }
-    var rb=p.querySelector('[data-replay]'); if(rb){ if(reduce) rb.hidden=true; else rb.addEventListener('click',function(){p._play()}) }
   });
   var dots=[].slice.call(document.querySelectorAll('#dots i')), tabRow=document.querySelector('.tabs');
   function select(tab,focus,dir){
