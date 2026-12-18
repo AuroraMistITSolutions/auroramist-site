@@ -11,6 +11,7 @@
 <link rel="canonical" href="https://auroramist.co/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0b1b33">
+<meta name="color-scheme" content="light">
 <meta name="author" content="AuroraMist IT Solutions LLC">
 
 <!-- Open Graph (link previews on social / messaging) -->
@@ -27,15 +28,13 @@
 <meta name="twitter:description" content="Modern websites built and managed for home service businesses — plans from $149/month. Free website audit.">
 <meta name="twitter:image" content="https://auroramist.co/favicon-512.png">
 
-<!-- Warm the connection to Cal.com only (lightweight, no heavy download). The embed script
-     loads lazily after DOMContentLoaded via the facade pattern (script near </body>),
-     so it never competes with the page's LCP or interaction scripts. -->
 <link rel="preconnect" href="https://app.cal.com">
 <link rel="preconnect" href="https://cal.com">
 <link rel="dns-prefetch" href="https://app.cal.com">
 <link rel="dns-prefetch" href="https://cal.com">
+<link rel="preload" href="assets/fonts/figtree/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/public-sans/latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- Structured data: machine-readable for Google + AI search (GEO/AEO) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,459 +57,974 @@
   "knowsAbout": ["Web design", "Local SEO", "Google Business Profile", "Lead generation for home service businesses"]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Figtree + Public Sans, SIL Open Font License (OFL.txt beside each font) */
+  @font-face{font-family:"Figtree";font-weight:300 900;font-style:normal;font-display:swap;src:url("assets/fonts/figtree/latin.woff2") format("woff2")}
+  @font-face{font-family:"Public Sans";font-weight:100 900;font-style:normal;font-display:swap;src:url("assets/fonts/public-sans/latin.woff2") format("woff2")}
+
   :root{
-    --navy:#0b1b33; --ink:#14253f; --slate:#475569; --mute:#64748b;
-    --blue:#2563eb; --blue-d:#1d4ed8; --blue-50:#eff6ff; --blue-100:#dbeafe;
-    --teal:#0d9488; --green:#059669; --green-50:#ecfdf5;
-    --grad:linear-gradient(135deg,#2dd4bf 0%,#3b82f6 55%,#8b5cf6 100%);
-    --bg:#ffffff; --bg2:#f6f8fb; --line:#e3e8ef;
-    --head:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
-    --shadow-sm:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.06);
-    --shadow:0 10px 30px -12px rgba(15,23,42,.18);
+    /* straight from the logo: navy tile, three arcs, white horizon */
+    --navy:#0b1b33; --navy-2:#11243f; --navy-3:#18304f; --navy-line:rgba(170,200,240,.14);
+    --teal:#2dd4bf; --blue:#3b82f6; --violet:#8b5cf6;
+    --teal-ink:#0f766e; --blue-ink:#1d4ed8; --violet-ink:#6d28d9;
+    --paper:#f4f6fa; --card:#ffffff; --ink:#0b1b33; --ink-2:#44546b; --ink-3:#5d6b80; --line:#dfe5ee;
+    --on-navy:#eef3fa; --on-navy-2:#a8b7cc;
+    --display:"Figtree",system-ui,sans-serif;
+    --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
+    --side:clamp(20px,4.2vw,64px); --max:1240px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);line-height:1.65;background:var(--bg);-webkit-font-smoothing:antialiased}
-  h1,h2,h3,.logo,.btn,.amt,.big{font-family:var(--head)}
-  h1,h2,h3{text-wrap:balance}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--navy)}
+  body{font-family:var(--body);background:var(--navy);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  main{display:block;background:var(--paper)}
+  ::selection{background:var(--blue);color:#fff}
+  h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
   p{text-wrap:pretty}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  a{text-decoration:none;color:inherit}
-  .i{width:22px;height:22px;flex:0 0 auto}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;padding:14px 26px;border-radius:10px;font-size:16px;border:1.5px solid var(--blue);cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s;box-shadow:0 6px 16px -6px rgba(37,99,235,.55);min-height:48px}
-  .btn:hover{background:var(--blue-d);border-color:var(--blue-d);transform:translateY(-1px)}
-  .btn:focus-visible{outline:3px solid var(--blue-100);outline-offset:2px}
-  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
-  .btn-ghost:hover{background:#fff;border-color:var(--blue);color:var(--blue)}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  b,strong{font-weight:650}
+  .num{font-variant-numeric:tabular-nums}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--side)}
+  .i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
 
-  /* NAV */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;color:var(--navy);letter-spacing:-.2px}
-  .logo .mark{flex:0 0 auto;display:block}
-  .logo small{display:block;font-size:9.5px;font-weight:700;letter-spacing:2.2px;color:var(--mute);line-height:1.2}
-  nav .btn{padding:10px 18px;font-size:15px;min-height:42px}
-  .nav-cta{display:flex;align-items:center;gap:20px}
-  .nav-phone{font-weight:600;color:var(--slate);font-size:15px}
+  /* buttons: white pill on navy, navy pill on paper */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:15px 26px;border-radius:999px;font:700 17px/1 var(--display);letter-spacing:-.01em;text-decoration:none;cursor:pointer;border:0;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+  .btn:active{transform:scale(.97)}
+  .btn .i{width:18px;height:18px;stroke-width:2.4;transition:transform 220ms var(--ease-out)}
+  .btn.light{background:#fff;color:var(--navy)}
+  .btn.dark{background:var(--navy);color:#fff}
+  .btn.line{background:transparent;color:var(--on-navy);box-shadow:inset 0 0 0 1.5px rgba(238,243,250,.35)}
+  .btn.line.on-paper{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover .i{transform:translateX(3px)}
+    .btn.light:hover{background:#dff7f3}
+    .btn.dark:hover{background:var(--navy-3)}
+    .btn.line:hover{box-shadow:inset 0 0 0 1.5px rgba(238,243,250,.8)}
+    .btn.line.on-paper:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+  }
 
-  /* HERO */
-  .hero{padding:76px 0 64px;background:radial-gradient(90% 80% at 85% 10%,#eaf2ff 0%,rgba(255,255,255,0) 60%),linear-gradient(#fff,#fff)}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--slate);box-shadow:var(--shadow-sm);margin-bottom:22px}
-  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #dcfce7}
-  .hero h1{font-size:52px;line-height:1.08;letter-spacing:-1px;color:var(--navy);margin-bottom:20px;font-weight:800}
-  .hero h1 .hl{color:var(--blue)}
-  .hero p.sub{font-size:19.5px;color:var(--slate);max-width:540px;margin-bottom:30px}
-  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-  .hero .micro{margin-top:18px;font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}
-  .hero .micro span{display:inline-flex;align-items:center;gap:6px}
-  .hero .micro .i{width:16px;height:16px;color:var(--green)}
+  /* nav */
+  header{position:fixed;inset:0 0 auto;z-index:60;background:var(--navy);transition:box-shadow 300ms ease}
+  header.solid{box-shadow:0 1px 0 var(--navy-line)}
+  nav{max-width:var(--max);margin:0 auto;padding:0 var(--side);height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--on-navy)}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand b{font:800 21px/1 var(--display);letter-spacing:-.03em}
+  .brand small{display:block;font:500 12px/1.2 var(--body);color:var(--on-navy-2);margin-top:3px}
+  .links{display:flex;align-items:center;gap:28px;font-size:15.5px;font-weight:500;color:var(--on-navy-2)}
+  .links a{text-decoration:none;transition:color 200ms ease}
+  .links a:hover{color:#fff}
+  nav .btn{min-height:44px;padding:11px 20px;font-size:15.5px}
 
-  /* phone mock */
-  .hero-visual{position:relative;justify-self:center;width:100%;max-width:340px}
-  .phone{background:#fff;border:1px solid var(--line);border-radius:30px;padding:14px;box-shadow:0 30px 60px -20px rgba(15,23,42,.28),0 0 0 8px #f1f5f9}
-  .phone .bar{display:flex;align-items:center;gap:10px;padding:8px 6px 14px;border-bottom:1px solid var(--line)}
-  .phone .av{width:34px;height:34px;border-radius:50%;background:var(--blue-50);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;font-family:var(--head)}
-  .phone .who{font-weight:700;font-size:14px;color:var(--navy);line-height:1.2}
-  .phone .who small{display:block;font-weight:500;color:var(--mute);font-size:12px}
-  .thread{display:flex;flex-direction:column;gap:9px;padding:14px 4px 6px;font-size:13.5px;line-height:1.45}
-  .sys{align-self:center;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#b91c1c;background:#fef2f2;border-radius:99px;padding:4px 11px;font-weight:600}
-  .sys .i{width:14px;height:14px}
-  .b{max-width:82%;padding:9px 13px;border-radius:16px}
-  .b.out{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
-  .b.in{align-self:flex-start;background:#f1f5f9;color:var(--ink);border-bottom-left-radius:5px}
-  .booked{position:absolute;left:-34px;bottom:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);font-size:13.5px;font-weight:700;color:var(--navy)}
-  .booked .ok{width:28px;height:28px;border-radius:50%;background:var(--green-50);color:var(--green);display:flex;align-items:center;justify-content:center}
-  .booked .ok .i{width:16px;height:16px}
-  .booked small{display:block;color:var(--mute);font-weight:500;font-size:12px}
-  .ex-label{text-align:center;font-size:12px;color:var(--mute);margin-top:60px}
+  .callnav{display:none;width:44px;height:44px;border-radius:50%;place-items:center;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:background-color 200ms ease,transform 160ms var(--ease-out)}
+  .callnav:active{transform:scale(.95)}
+  .callnav .i{width:19px;height:19px}
 
-  /* TRUST STRIP */
-  .trust{padding:0 0 8px;margin-top:-8px}
-  .trust-row{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow-sm)}
-  .trust-row div{display:flex;align-items:center;gap:12px;padding:20px 22px;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.35}
-  .trust-row div+div{border-left:1px solid var(--line)}
-  .trust-row .i{color:var(--blue)}
-  .trust-row small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+  /* ---------------- HERO: the logo at billboard scale ---------------- */
+  .hero{position:relative;overflow:hidden;background:var(--navy);color:var(--on-navy);padding:124px 0 0;text-align:center}
+  .hero h1{font-size:clamp(40px,5.2vw,78px);letter-spacing:-.045em;line-height:.98;max-width:17ch;margin:0 auto}
+  .hero h1 .t{color:var(--teal)}
+  .hero .sub{font-size:clamp(17px,1.3vw,19px);color:#c9d5e6;max-width:52ch;margin:20px auto 28px}
+  .hero .sub b{color:#fff}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:22px;font-size:15px;color:var(--on-navy-2)}
+  .facts li{display:flex;align-items:center;gap:8px}
+  .facts .i{width:16px;height:16px;color:var(--teal);stroke-width:2.8}
 
-  /* SECTION */
-  section{padding:84px 0}
-  .sec-tag{text-transform:uppercase;letter-spacing:1.8px;font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:12px}
-  h2{font-size:36px;letter-spacing:-.6px;color:var(--navy);line-height:1.18;margin-bottom:14px;font-weight:800}
-  .lead{color:var(--slate);font-size:18px;max-width:600px;margin-bottom:44px}
-  .center{text-align:center}
-  .center h2,.center .lead{margin-left:auto;margin-right:auto;max-width:680px}
-  .alt{background:var(--bg2)}
+  .horizon{position:relative;margin-top:clamp(24px,3vw,44px);height:clamp(260px,30vw,420px)}
+  .arcs{position:absolute;left:50%;bottom:0;width:min(1400px,150%);transform:translateX(-50%);overflow:visible}
+  .arcs path{fill:none;stroke-linecap:round}
+  .arcs .a1{stroke:var(--teal)} .arcs .a2{stroke:var(--blue)} .arcs .a3{stroke:var(--violet)}
+  .arcs .ground{stroke:#fff}
+  /* the phone rises from the horizon, inside the smallest arc */
+  .rise{position:absolute;left:50%;bottom:0;width:min(330px,74vw);transform:translateX(-50%)}
+  .phone{border-radius:40px 40px 0 0;padding:10px 10px 0;background:#1e3354;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 -20px 60px -20px rgba(0,0,0,.6)}
+  .screen{border-radius:31px 31px 0 0;overflow:hidden;background:#f4f7fb;color:var(--ink);height:clamp(230px,28vw,370px);display:flex;flex-direction:column;text-align:left}
+  .s-top{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;background:#fff;border-bottom:1px solid #e4e9f0}
+  .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 13px var(--display)}
+  .who{font:700 15px/1.2 var(--display)}
+  .who small{display:block;font:500 12px var(--body);color:#5d6b80}
+  .chat{flex:1;display:flex;flex-direction:column;gap:7px;padding:12px;font-size:13.5px;line-height:1.4;overflow:hidden}
+  .chat>*,.mchat>*{transition:opacity 280ms ease-out,transform 380ms var(--ease-out)}
+  .chat>.wait,.mchat>.wait{opacity:0;transform:translateY(8px)}
+  .sys{align-self:center;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:#b42318;background:#fde4e1;border-radius:99px;padding:4px 11px}
+  .sys .i{width:13px;height:13px;stroke-width:2.4}
+  .bub{max-width:82%;padding:8px 12px;border-radius:17px}
+  .bub.out{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+  .bub.in{align-self:flex-start;background:#e3e9f1;border-bottom-left-radius:5px}
+  .typing{align-self:flex-start;display:flex;gap:4px;background:#e3e9f1;padding:11px 13px;border-radius:17px;border-bottom-left-radius:5px}
+  .typing.out{align-self:flex-end;background:var(--blue)}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#7b8aa0;animation:dot 1s infinite ease-in-out}
+  .typing.out i{background:#cfe0ff}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+  /* typing: the next message's space is already reserved, so nothing below it moves */
+  .bub{position:relative}
+  .chat>.bub.wait.is-typing,.mchat>.bub.wait.is-typing{opacity:1;transform:none;color:transparent;background:transparent}
+  .bub.is-typing::after{content:"";position:absolute;top:0;width:52px;height:34px;border-radius:17px;background:radial-gradient(circle at 15px 50%,#7b8aa0 3px,transparent 3.6px),radial-gradient(circle at 26px 50%,#7b8aa0 3px,transparent 3.6px),radial-gradient(circle at 37px 50%,#7b8aa0 3px,transparent 3.6px),#e3e9f1;background-repeat:no-repeat;animation:tdots 900ms ease-in-out infinite alternate}
+  .bub.in.is-typing::after{left:0;border-bottom-left-radius:5px}
+  .bub.out.is-typing::after{right:0;border-bottom-right-radius:5px;background:radial-gradient(circle at 15px 50%,#cfe0ff 3px,transparent 3.6px),radial-gradient(circle at 26px 50%,#cfe0ff 3px,transparent 3.6px),radial-gradient(circle at 37px 50%,#cfe0ff 3px,transparent 3.6px),var(--blue);background-repeat:no-repeat}
+  @keyframes tdots{from{opacity:.55}to{opacity:1}}
+  .booked{align-self:center;display:inline-flex;align-items:center;gap:7px;font:700 13px var(--display);color:#0f766e;background:#ccfbf1;border-radius:99px;padding:6px 13px}
+  .booked .i{width:14px;height:14px;stroke-width:2.8}
+  .hero-note{position:absolute;right:var(--side);bottom:18px;font-size:13px;color:var(--on-navy-2)}
 
-  /* PROBLEM: split layout */
-  .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
-  .split .lead{margin-bottom:0}
-  .rows{display:flex;flex-direction:column;gap:14px}
-  .row{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
-  .row:hover{border-color:var(--blue-100);box-shadow:var(--shadow)}
-  .ibox{width:46px;height:46px;border-radius:12px;background:var(--blue-50);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:0 0 auto;border:1px solid var(--blue-100)}
-  .row h3{font-size:17.5px;color:var(--navy);margin-bottom:4px}
-  .row p{color:var(--slate);font-size:15.5px}
+  @media (prefers-reduced-motion:no-preference){
+    .js .arcs .draw{stroke-dasharray:1;stroke-dashoffset:1}
+    .js.go .arcs .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1600ms var(--ease-io)}
+    .js.go .arcs .ground{transition-delay:0ms}
+    .js.go .arcs .a1{transition-delay:250ms}
+    .js.go .arcs .a2{transition-delay:420ms}
+    .js.go .arcs .a3{transition-delay:560ms}
+    .js .rise{transform:translate(-50%,40%);opacity:0}
+    .js.go .rise{transform:translate(-50%,0);opacity:1;transition:transform 1300ms var(--ease-out) 900ms,opacity 600ms ease 900ms}
+    .js .hero [data-in]{opacity:0;transform:translateY(16px)}
+    .js.go .hero [data-in]{opacity:1;transform:none;transition:opacity 700ms ease-out,transform 900ms var(--ease-out)}
+    .js.go .hero [data-in="2"]{transition-delay:100ms}
+    .js.go .hero [data-in="3"]{transition-delay:180ms}
+  }
 
-  /* INCLUDED list */
-  .inc{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
-  .inc li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px}
-  .check{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--green-50);color:var(--green);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
-  .check .i{width:14px;height:14px;stroke-width:3}
+  /* trust strip */
+  .strip{background:var(--card);border-bottom:1px solid var(--line)}
+  .strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .strip li{display:flex;gap:14px;align-items:center;padding:24px 22px;font:700 16px/1.3 var(--display)}
+  .strip li+li{border-left:1px solid var(--line)}
+  .strip li small{display:block;font:400 14px var(--body);color:var(--ink-3);margin-top:2px}
+  .strip .ic{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center}
+  .strip li:nth-child(1) .ic{background:#ccfbf1;color:var(--teal-ink)}
+  .strip li:nth-child(2) .ic{background:#dbeafe;color:var(--blue-ink)}
+  .strip li:nth-child(3) .ic{background:#ede9fe;color:var(--violet-ink)}
+  .strip li:nth-child(4) .ic{background:#e2e8f0;color:var(--navy)}
 
-  /* STEPS */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
-  .step{position:relative;padding:28px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-  .step .num{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;font-family:var(--head);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-  .step h3{font-size:18px;margin-bottom:6px;color:var(--navy)}
-  .step p{color:var(--slate);font-size:15px}
+  /* sections */
+  section.s{padding:clamp(96px,11vw,150px) 0}
+  h2{font-size:clamp(36px,4.8vw,68px)}
+  .lead{font-size:clamp(17px,1.3vw,20px);color:var(--ink-2);max-width:46ch}
+  .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+  .tagline{display:flex;gap:6px;margin-bottom:22px}
+  .tagline i{width:34px;height:6px;border-radius:9px}
+  .tagline i:nth-child(1){background:var(--teal)}.tagline i:nth-child(2){background:var(--blue)}.tagline i:nth-child(3){background:var(--violet)}
 
-  /* WHY / FOUNDER */
-  .why{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:stretch}
-  .why .panel{background:var(--navy);color:#fff;border-radius:20px;padding:40px}
-  .why .panel h3{font-size:24px;margin-bottom:16px;letter-spacing:-.3px}
-  .why .panel p{color:#cbd5e1;font-size:16px;margin-bottom:14px}
-  .why .panel .hl{color:#93c5fd;font-weight:600;margin-bottom:0}
-  .founder{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;box-shadow:var(--shadow-sm)}
-  .founder .me{display:flex;align-items:center;gap:14px}
-  .founder .pic{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue-100)}
-  .founder .name{font-weight:800;font-family:var(--head);color:var(--navy);font-size:17px;line-height:1.25}
-  .founder .name small{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:500;color:var(--mute);font-size:13.5px}
-  .founder blockquote{font-size:17px;color:var(--ink);line-height:1.6}
-  .founder .contact{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:var(--slate)}
-  .founder .contact a{display:inline-flex;align-items:center;gap:10px}
-  .founder .contact a:hover{color:var(--blue)}
-  .founder .contact .i{width:18px;height:18px;color:var(--blue)}
+  /* ---------------- SHOWCASE: pick a feature, watch it work ---------------- */
+  .show{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,3vw,44px);align-items:stretch}
+  .tabs{display:flex;flex-direction:column;gap:6px}
+  .tab{--c:var(--teal);--ci:var(--teal-ink);--cb:#ccfbf1;position:relative;display:grid;grid-template-columns:44px 1fr;gap:4px 16px;text-align:left;padding:18px 20px;border:0;border-radius:20px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:background-color 250ms ease,box-shadow 250ms ease,transform 160ms var(--ease-out)}
+  .tab[data-c=blue]{--c:var(--blue);--ci:var(--blue-ink);--cb:#dbeafe}
+  .tab[data-c=violet]{--c:var(--violet);--ci:var(--violet-ink);--cb:#ede9fe}
+  .tab:active{transform:scale(.985)}
+  .tab .ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--cb);color:var(--ci)}
+  .tab b{font:750 19px/1.25 var(--display);letter-spacing:-.02em}
+  .tab span.d{font-size:15px;color:var(--ink-3);line-height:1.45;display:none}
+  .tab .plan-tag{position:absolute;right:16px;top:20px;font:650 12px var(--display);color:var(--ci);background:var(--cb);padding:3px 9px;border-radius:99px}
+  .tab[aria-selected=true]{background:var(--card);box-shadow:0 1px 0 var(--line),0 20px 40px -24px rgba(11,27,51,.35),inset 0 0 0 1px var(--line)}
+  .tab[aria-selected=true] span.d{display:block}
+  .tab[aria-selected=true]::before{content:"";position:absolute;left:-1px;top:18px;bottom:18px;width:0}
+  @media (hover:hover) and (pointer:fine){.tab:not([aria-selected=true]):hover{background:rgba(255,255,255,.6)}}
 
-  /* PRICING */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-  .plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
-  .plan h3{font-size:20px;color:var(--navy)}
-  .plan .tag{color:var(--mute);font-size:14.5px;margin:4px 0 18px}
-  .plan .amt{font-size:46px;font-weight:800;color:var(--navy);letter-spacing:-1.5px;line-height:1.1}
-  .plan .amt span{font-size:16px;color:var(--mute);font-weight:600;letter-spacing:0}
-  .plan ul{margin:22px 0 28px;flex:1;border-top:1px solid var(--line);padding-top:22px}
-  .plan li{list-style:none;display:flex;gap:10px;margin-bottom:11px;color:var(--ink);font-size:15px;line-height:1.5}
-  .plan li.head{font-weight:700;color:var(--slate);font-size:14px}
+  .stage{position:relative;border-radius:30px;background:var(--navy);color:var(--on-navy);overflow:hidden;min-height:570px;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;isolation:isolate}
+  .stage::before{content:"";position:absolute;inset:auto -20% -88% -20%;height:110%;opacity:.8;z-index:-1;border-radius:50%;box-shadow:0 0 0 2px rgba(45,212,191,.35),0 0 0 26px var(--navy),0 0 0 28px rgba(59,130,246,.35),0 0 0 52px var(--navy),0 0 0 54px rgba(139,92,246,.35)}
+  .stage .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:14px;color:var(--on-navy-2)}
+  .stage .bar b{font:700 15px var(--display);color:#fff;display:flex;align-items:center;gap:10px}
+  .stage .bar b i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--teal))}
+  .panel{display:none;flex:1;flex-direction:column;justify-content:center}
+  .panel.on{display:flex}
+  @media (prefers-reduced-motion:no-preference){.panel.on{animation:pin 420ms var(--ease-out)}}
+  @keyframes pin{from{opacity:0;transform:translate3d(calc(var(--dir,0) * 28px),calc((1 - var(--dir,0) * var(--dir,0)) * 10px),0)}}
+  .stage{touch-action:pan-y}
+  .swipe-hint{display:none}
+  .dots{display:none;justify-content:center;gap:7px;margin-top:16px}
+  .dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25);transition:width 300ms var(--ease-out),background-color 300ms ease}
+  .dots i.on{width:22px;background:var(--c,var(--teal))}
+  .replay{align-self:flex-end;margin-top:18px;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--body);color:var(--on-navy-2);background:rgba(255,255,255,.06);border:0;border-radius:99px;padding:8px 13px;cursor:pointer;transition:color 200ms ease,background-color 200ms ease,transform 160ms var(--ease-out)}
+  .replay:hover{color:#fff;background:rgba(255,255,255,.12)}
+  .replay:active{transform:scale(.96)}
+  .replay .i{width:14px;height:14px}
+
+  /* google pack */
+  .serp{background:#fff;color:#1f2933;border-radius:20px;padding:16px;max-width:560px;width:100%;margin:0 auto}
+  .serp-bar{display:flex;align-items:center;gap:10px;border-radius:99px;background:#f1f3f4;padding:10px 16px;font-size:15px;color:#3c4043}
+  .serp-bar .i{width:17px;height:17px;color:#5f6368}
+  .serp-map{position:relative;height:96px;margin:10px 0 4px;border-radius:12px;overflow:hidden;background:#e8eef0}
+  .serp-map svg{position:absolute;inset:0;width:100%;height:100%}
+  .mpin{position:absolute;width:16px;height:16px;margin:-16px 0 0 -8px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#9aa5ad;border:2px solid #fff;transition:transform 500ms var(--ease-out)}
+  .mpin.you{background:var(--teal-ink)}
+  .serp.done .mpin.you{transform:rotate(-45deg) scale(1.45)}
+  .results{list-style:none}
+  .res{display:flex;align-items:center;gap:14px;padding:8px 6px;border-top:1px solid #edf0f2;background:#fff}
+  .res .rank{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--display);background:#eef1f3;color:#5f6368}
+  .res b{display:block;font-size:15px;font-weight:600}
+  .res small{font-size:13px;color:#5f6368}
+  .res .st{color:#e37400;letter-spacing:1px}
+  .res .call{margin-left:auto;font-size:13px;font-weight:600;color:#1a73e8;border:1px solid #dadce0;border-radius:99px;padding:5px 12px}
+  .res.you b{color:var(--teal-ink)}
+  .serp.done .res.you{background:#f0fdfa}
+  .serp.done .res.you .rank{background:var(--teal-ink);color:#fff}
+
+  /* text-back */
+  .mchat{display:flex;flex-direction:column;gap:9px;max-width:420px;width:100%;margin:0 auto;font-size:15px;line-height:1.4}
+  .mchat .bub.in{background:#e3e9f1;color:var(--ink)}
+  .mchat .sys{background:rgba(253,228,225,.14);color:#ffb4aa}
+  .mchat .booked{background:rgba(45,212,191,.16);color:var(--teal)}
+  .mchat .typing{background:#e3e9f1}
+
+  /* booking */
+  .cal{max-width:520px;width:100%;margin:0 auto;background:#fff;color:var(--ink);border-radius:20px;padding:20px}
+  .cal h4{font:750 18px var(--display);margin-bottom:4px}
+  .cal p{font-size:14px;color:var(--ink-3);margin-bottom:14px}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;text-align:center;font-size:13px;color:var(--ink-3)}
+  .days b{display:block;font:700 19px var(--display);color:var(--ink)}
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .slot{border-radius:12px;padding:10px 0;text-align:center;font-size:14px;box-shadow:inset 0 0 0 1px var(--line);transition:background-color 300ms ease,color 300ms ease,box-shadow 300ms ease,transform 300ms var(--ease-out)}
+  .slot.taken{color:#a3adbb;text-decoration:line-through;background:#f4f6fa;box-shadow:none}
+  .slot.pick{background:var(--blue);color:#fff;box-shadow:none;transform:scale(1.06);font-weight:650}
+  .book-msg{margin-top:14px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#eff6ff;color:var(--blue-ink);font-size:14.5px;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity 400ms ease,transform 500ms var(--ease-out)}
+  .book-msg.on{opacity:1;transform:none}
+  .book-msg .i{width:18px;height:18px}
+
+  /* reviews */
+  .rev{max-width:460px;width:100%;margin:0 auto}
+  .ask{display:inline-block;background:var(--blue);color:#fff;padding:10px 14px;border-radius:17px;border-bottom-left-radius:5px;font-size:15px;margin-bottom:18px}
+  .gcard{background:#fff;color:var(--ink);border-radius:20px;padding:18px 20px}
+  .gcard .top{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-weight:650}
+  .gcard .top .av{width:30px;height:30px;font-size:12px;background:#e0e7ff;color:var(--blue-ink)}
+  .stars{display:flex;gap:4px;margin:6px 0 8px}
+  .stars svg{width:24px;height:24px;fill:#e5e7eb;transition:fill 300ms ease,transform 400ms var(--ease-out)}
+  .stars svg.on{fill:#fbbc04;transform:scale(1.1)}
+  .rv{font-size:15px;color:var(--ink-2);opacity:0;transition:opacity 400ms ease}
+  .rv.on{opacity:1}
+  .reply{margin-top:12px;padding:10px 12px;border-radius:12px;background:#f4f6fa;font-size:14px;color:var(--ink-2);opacity:0;transform:translateY(6px);transition:opacity 400ms ease,transform 500ms var(--ease-out)}
+  .reply.on{opacity:1;transform:none}
+  .reply b{color:var(--ink)}
+
+  /* AI receptionist */
+  .callc{max-width:520px;width:100%;margin:0 auto;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--navy-line);padding:18px 20px}
+  .callc .top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--on-navy-2);margin-bottom:12px}
+  .callc .top b{display:flex;align-items:center;gap:9px;font:700 16px var(--display);color:#fff}
+  .live{width:9px;height:9px;border-radius:50%;background:var(--violet)}
+  @media (prefers-reduced-motion:no-preference){.playing .live{animation:blink 1.2s ease-in-out infinite}}
+  @keyframes blink{50%{opacity:.3}}
+  .ln{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--navy-line);font-size:15px;line-height:1.4;transition:opacity 300ms ease,transform 400ms var(--ease-out)}
+  .ln.wait{opacity:0;transform:translateY(6px)}
+  .ln span{color:var(--on-navy-2);font-size:13px;padding-top:2px}
+  .ln.lead p{color:#c4b5fd;font-weight:650}
+
+  /* report */
+  .rep{max-width:600px;width:100%;margin:0 auto}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .kpi{border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--navy-line);padding:12px 14px}
+  .kpi small{display:block;font-size:12.5px;color:var(--on-navy-2)}
+  .kpi strong{font:800 30px/1.1 var(--display);letter-spacing:-.04em;color:#fff}
+  .kpi.hl{background:rgba(139,92,246,.16);box-shadow:inset 0 0 0 1px rgba(139,92,246,.45)}
+  .kpi.hl strong{color:#c4b5fd}
+  .chart{width:100%;height:auto;overflow:visible}
+  .chart .grid line{stroke:rgba(170,200,240,.12)}
+  .chart .l{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1500ms var(--ease-io)}
+  .chart .l1{stroke:var(--teal)} .chart .l2{stroke:var(--blue);transition-delay:150ms} .chart .l3{stroke:var(--violet);transition-delay:300ms}
+  .chart text{fill:var(--on-navy-2);font:12px var(--body)}
+  .played .chart .l{stroke-dashoffset:0}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--on-navy-2);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .ex{font-size:12.5px;color:var(--on-navy-2)}
+
+  /* ---------------- LEAKS ---------------- */
+  .leaks{background:var(--navy);color:var(--on-navy)}
+  .leaks .lead{color:#c9d5e6}
+  .leak-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .leak{position:relative;border-radius:26px;padding:30px;background:var(--navy-2);box-shadow:inset 0 0 0 1px var(--navy-line);overflow:hidden}
+  .leak .arc{position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:2px solid var(--c);opacity:.5}
+  .leak .arc::after{content:"";position:absolute;inset:22px;border-radius:50%;border:2px solid var(--c);opacity:.6}
+  .leak:nth-child(1){--c:var(--teal)}.leak:nth-child(2){--c:var(--blue)}.leak:nth-child(3){--c:var(--violet)}
+  .leak .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--c);margin-bottom:22px}
+  .leak h3{font-size:24px;margin-bottom:10px;color:#fff}
+  .leak p{color:var(--on-navy-2)}
+
+  /* ---------------- INCLUDED + STEPS ---------------- */
+  .incl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,90px);align-items:start}
+  .incl .sticky{position:sticky;top:110px}
+  .incl ul{list-style:none;background:var(--card);border-radius:26px;box-shadow:inset 0 0 0 1px var(--line);padding:8px 26px}
+  .incl li{display:flex;gap:16px;align-items:flex-start;padding:17px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45}
+  .incl li:last-child{border-bottom:0}
+  .incl li .ck{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;margin-top:-1px}
+  .incl li:nth-child(3n+1) .ck{background:#ccfbf1;color:var(--teal-ink)}
+  .incl li:nth-child(3n+2) .ck{background:#dbeafe;color:var(--blue-ink)}
+  .incl li:nth-child(3n) .ck{background:#ede9fe;color:var(--violet-ink)}
+  .incl li .ck .i{width:14px;height:14px;stroke-width:3}
+
+  .steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .step{position:relative;border-radius:26px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:30px 28px 32px;overflow:hidden}
+  .step .rings{position:relative;width:74px;height:74px;margin-bottom:26px}
+  .step .rings i{position:absolute;border-radius:50%;border:3px solid transparent;border-top-color:currentColor;border-left-color:currentColor;transform:rotate(45deg)}
+  .step .rings i:nth-child(1){inset:0;color:var(--teal)}
+  .step .rings i:nth-child(2){inset:12px;color:var(--blue)}
+  .step .rings i:nth-child(3){inset:24px;color:var(--violet)}
+  .step:nth-child(1) .rings i:nth-child(n+2),.step:nth-child(2) .rings i:nth-child(3){opacity:.15}
+  .step .when{display:block;font:800 clamp(38px,3.6vw,56px)/1 var(--display);letter-spacing:-.045em;margin-bottom:12px}
+  .step h3{font-size:22px;margin-bottom:8px}
+  .step p{color:var(--ink-2)}
+
+  /* ---------------- FOUNDER: a business card, photo at its real size ---------------- */
+  .founder-wrap{background:var(--navy);color:var(--on-navy)}
+  .founder{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,90px);align-items:center}
+  .founder blockquote{font:600 clamp(22px,2.2vw,30px)/1.3 var(--display);letter-spacing:-.03em;color:#fff;max-width:22ch}
+  .founder blockquote .t{color:var(--teal)}
+  .founder .why{margin-top:26px;color:var(--on-navy-2);max-width:54ch}
+  .founder .why p+p{margin-top:12px}
+  .founder .why .hl{color:#fff;font-weight:600}
+  .bcard{position:relative;border-radius:26px;background:#fff;color:var(--ink);padding:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);overflow:hidden}
+  .bcard::after{content:"";position:absolute;right:-70px;bottom:-110px;width:240px;height:240px;border-radius:50%;box-shadow:0 0 0 3px var(--teal),0 0 0 20px #fff,0 0 0 23px var(--blue),0 0 0 40px #fff,0 0 0 43px var(--violet);opacity:.9}
+  .bcard .who2{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .bcard img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--teal)}
+  .bcard b{display:block;font:800 24px/1.1 var(--display);letter-spacing:-.02em}
+  .bcard .role{font-size:14.5px;color:var(--ink-3)}
+  .bcard .tagl{font-size:15px;color:var(--ink-2);max-width:26ch;margin-bottom:20px}
+  .bcard .rows{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+  .bcard .rows a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px}
+  .bcard .rows a:hover{color:var(--blue-ink)}
+  .bcard .rows .i{width:18px;height:18px;color:var(--blue)}
+
+  /* ---------------- PRICING: one arc colour per plan ---------------- */
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+  .plan{--c:var(--teal);--ci:var(--teal-ink);--cb:#ccfbf1;position:relative;display:flex;flex-direction:column;padding:0 30px 30px;border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform 400ms var(--ease-out),box-shadow 300ms ease}
+  .plan[data-plan=pro]{--c:var(--blue);--ci:var(--blue-ink);--cb:#dbeafe}
+  .plan[data-plan=premium]{--c:var(--violet);--ci:var(--violet-ink);--cb:#ede9fe}
+  .plan .cap{height:8px;margin:0 -30px 30px;background:var(--c)}
+  .plan h3{font-size:28px}
+  .plan .for{color:var(--ink-3);margin:6px 0 22px}
+  .amt{font:800 clamp(54px,5vw,72px)/1 var(--display);letter-spacing:-.055em}
+  .amt small{font:500 16px var(--body);letter-spacing:0;color:var(--ink-3);margin-left:6px}
+  .plan ul{list-style:none;flex:1;margin:24px 0 26px;padding-top:20px;border-top:1px solid var(--line)}
+  .plan li{display:flex;gap:11px;margin-bottom:11px;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+  .plan li .i{width:17px;height:17px;margin-top:3px;color:var(--ci);stroke-width:2.8}
+  .plan li.head{font-weight:650;color:var(--ink)}
   .plan .btn{width:100%}
-  .plan.pop{border:2px solid var(--blue);box-shadow:0 24px 50px -18px rgba(37,99,235,.35);transform:scale(1.035);z-index:1}
-  .plan .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 16px;border-radius:99px;white-space:nowrap}
-  .plan .guar{display:flex;gap:10px;align-items:flex-start;background:var(--green-50);color:#065f46;border:1px solid #a7f3d0;border-radius:12px;padding:11px 13px;font-size:13.5px;margin:-10px 0 22px;line-height:1.45}
-  .plan .guar .i{width:18px;height:18px;color:var(--green)}
-  .terms-row{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-top:38px;color:var(--slate);font-size:14.5px;font-weight:600}
-  .terms-row span{display:flex;align-items:center;gap:7px}
-  .terms-row .i{width:17px;height:17px;color:var(--green)}
+  .plan .pill{position:absolute;top:30px;right:26px;font:700 13px var(--display);color:#fff;background:var(--blue);padding:6px 12px;border-radius:99px}
+  .guar{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:13px 15px;margin:-10px 0 22px;font-size:14.5px;line-height:1.45;background:var(--cb);color:var(--ink)}
+  .guar .i{width:19px;height:19px;color:var(--ci)}
+  .plan[data-on]{transform:translateY(-10px);box-shadow:inset 0 0 0 2px var(--c),0 30px 60px -30px rgba(11,27,51,.45)}
+  .plan:not([data-on]) .btn.dark{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+  @media (hover:hover) and (pointer:fine){.plan:not([data-on]) .btn.dark:hover{box-shadow:inset 0 0 0 1.5px var(--navy);background:transparent}}
+  .picker{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:34px}
+  .picker>span{color:var(--ink-3);margin-right:6px}
+  .picker button{font:600 15.5px var(--display);color:var(--ink);background:var(--card);border:0;border-radius:99px;padding:11px 18px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+  .picker button:active{transform:scale(.97)}
+  .picker button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
+  .terms{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:28px;font-size:15px;color:var(--ink-2)}
+  .terms li{display:flex;align-items:center;gap:8px}
+  .terms .i{width:16px;height:16px;color:var(--teal-ink);stroke-width:2.8}
 
-  /* FAQ */
-  .faq{max-width:760px;margin:0 auto}
-  details{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px;background:#fff;transition:border-color .15s}
-  details[open]{border-color:var(--blue-100);box-shadow:var(--shadow-sm)}
-  summary{font-weight:700;cursor:pointer;font-size:16.5px;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  /* ---------------- FAQ ---------------- */
+  .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,90px);align-items:start}
+  .faq .sticky{position:sticky;top:110px}
+  .faq .sticky a{color:var(--ink);font-weight:650;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:4px}
+  .qa{background:var(--card);border-radius:26px;box-shadow:inset 0 0 0 1px var(--line);padding:4px 26px}
+  details{border-bottom:1px solid var(--line)}
+  details:last-child{border-bottom:0}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:700 19px/1.3 var(--display);letter-spacing:-.015em}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:22px;color:var(--blue);font-weight:400;line-height:1}
-  details[open] summary::after{content:"−"}
-  details p{color:var(--slate);margin-top:10px;font-size:15.5px}
+  .pm{position:relative;flex:0 0 32px;height:32px;border-radius:50%;background:#eef2f7;transition:background-color 220ms ease}
+  .pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--ink);transition:transform 240ms var(--ease-out),background-color 220ms ease}
+  .pm::after{transform:rotate(90deg)}
+  details[open] .pm{background:var(--navy)}
+  details[open] .pm::before,details[open] .pm::after{background:#fff}
+  details[open] .pm::after{transform:rotate(0)}
+  details p{padding:0 50px 22px 0;color:var(--ink-2);max-width:62ch}
+  @media (prefers-reduced-motion:no-preference){details[open] p{animation:open 360ms var(--ease-out)}}
+  @keyframes open{from{opacity:0;transform:translateY(-6px)}}
 
-  /* CTA band */
-  .cta-band{background:var(--navy);color:#fff;text-align:center;border-radius:24px;padding:64px 30px;margin:0 24px;position:relative;overflow:hidden}
-  .cta-band::before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;background:radial-gradient(closest-side,rgba(59,130,246,.35),transparent);pointer-events:none}
-  .cta-band>*{position:relative}
-  .cta-band h2{color:#fff;margin:0 auto 14px;max-width:640px}
-  .cta-band p{color:#cbd5e1;margin:0 auto 30px;font-size:18px;max-width:560px}
-  .cta-band .btn{background:#fff;color:var(--navy);border-color:#fff}
-  .cta-band .btn:hover{background:#e0ecff;border-color:#e0ecff}
+  /* ---------------- CLOSE ---------------- */
+  .close{position:relative;overflow:hidden;background:var(--navy);color:var(--on-navy);text-align:center;padding:clamp(110px,12vw,170px) 0 0}
+  .close h2{font-size:clamp(42px,6vw,92px);color:#fff;max-width:14ch;margin:0 auto}
+  .close p{font-size:clamp(17px,1.35vw,20px);color:#c9d5e6;max-width:46ch;margin:24px auto 34px}
+  .close .horizon{height:clamp(140px,16vw,220px);margin-top:clamp(50px,6vw,80px)}
 
-  /* FOOTER */
-  footer{padding:48px 0 40px;margin-top:84px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
-  .foot a{color:var(--slate);font-weight:600}
+  footer{background:var(--navy);color:var(--on-navy-2);font-size:14.5px;padding:24px 0 30px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .foot a{color:#fff;text-decoration:none}
+  .foot a:hover{color:var(--teal)}
 
-  @media(max-width:900px){
-    .hero-grid,.split,.why{grid-template-columns:1fr;gap:40px}
-    .hero{padding:52px 0 48px}
-    .hero h1{font-size:36px;letter-spacing:-.6px}
-    .hero p.sub{font-size:18px}
-    .booked{left:-8px}
-    .trust-row{grid-template-columns:1fr 1fr}
-    .trust-row div:nth-child(3){border-left:none}
-    .trust-row div:nth-child(n+3){border-top:1px solid var(--line)}
-    .steps,.inc,.plans{grid-template-columns:1fr}
-    .plan.pop{transform:none;order:-1}
-    h2{font-size:28px}
-    section{padding:64px 0}
-    .nav-phone{display:none}
+  @media (max-width:1040px){
+    .links .opt{display:none}
+    .head,.incl,.faq,.founder{grid-template-columns:1fr}
+    .incl .sticky,.faq .sticky{position:static}
+    .strip ul{grid-template-columns:1fr 1fr}
+    .strip li:nth-child(3){border-left:0}
+    .strip li:nth-child(n+3){border-top:1px solid var(--line)}
+    .show{grid-template-columns:1fr}
+    .tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 calc(var(--side) * -1);padding:4px var(--side) 6px;scrollbar-width:none}
+    .tab{flex:0 0 auto;scroll-snap-align:start;grid-template-columns:32px auto;padding:12px 16px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);align-items:center}
+    .tab .ic{grid-row:auto;width:32px;height:32px;border-radius:50%}
+    .tab .ic .i{width:16px;height:16px}
+    .tab b{font-size:15.5px;white-space:nowrap}
+    .tab span.d,.tab[aria-selected=true] span.d,.tab .plan-tag{display:none}
+    .tab[aria-selected=true]{background:var(--navy);color:#fff;box-shadow:none}
+    .stage{min-height:500px}
+    .dots{display:flex!important}
+    .swipe-hint{display:block;text-align:center;font-size:13px;color:var(--ink-3);margin-top:10px}
+    .leak-row,.steps{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+    .plan[data-on]{transform:none}
+    .bcard{max-width:460px}
   }
-  @media(max-width:480px){
-    .trust-row{grid-template-columns:1fr}
-    .trust-row div+div{border-left:none;border-top:1px solid var(--line)}
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    nav{height:66px}
+    .links{gap:12px}
+    .links .ph,.brand small{display:none}
+    .callnav{display:grid}
+    nav .btn{white-space:nowrap;padding:11px 16px;font-size:15px}
+    .brand b{font-size:19px}
+    .hero{padding-top:104px}
+    .hero h1{font-size:clamp(36px,10.4vw,52px)}
+    .hero .sub{margin:16px auto 22px}
     .cta-row .btn{width:100%}
-    .logo small{display:none}
+    .facts{display:none}
+    .horizon{height:300px;margin-top:30px}
+    .arcs{width:200%}
+    .hero-note{left:var(--side);right:auto;bottom:-28px}
+    .strip ul{grid-template-columns:1fr}
+    .strip li+li{border-left:0;border-top:1px solid var(--line)}
+    .stage{padding:18px;border-radius:24px;min-height:490px}
+    .kpis{grid-template-columns:1fr 1fr}
+    .res .call{display:none}
+    .serp{padding:12px}
+    .serp-map{height:72px}
+    .serp-bar{padding:8px 14px;font-size:14px}
+    .incl ul,.qa{padding-left:18px;padding-right:18px}
+    summary{font-size:17.5px}
+    details p{padding-right:0}
   }
-  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media (max-width:380px){.brand b{display:none}.links{gap:8px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-missed" viewBox="0 0 24 24"><path d="m16 2 6 6"/><path d="m22 2-6 6"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M9 14h.01M15 14h.01"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+</svg>
 
-<header>
-  <div class="wrap">
-    <nav>
-      <a href="#" class="logo">
-        <svg class="mark" width="38" height="38" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0b1b33"/><path d="M10 31 Q24 9 38 31" fill="none" stroke="#2dd4bf" stroke-width="3.6" stroke-linecap="round"/><path d="M14.5 31 Q24 16 33.5 31" fill="none" stroke="#3b82f6" stroke-width="3.6" stroke-linecap="round"/><path d="M19 31 Q24 23 29 31" fill="none" stroke="#8b5cf6" stroke-width="3.6" stroke-linecap="round"/><path d="M9 36.5 H39" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>
-        <span>AuroraMist<small>IT SOLUTIONS</small></span>
-      </a>
-      <div class="nav-cta">
-        <span class="nav-phone">(512) 773-2866</span>
-        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn">Free mock-up</a>
-      </div>
-    </nav>
-  </div>
+<header id="top">
+  <nav aria-label="Main">
+    <a href="#" class="brand" aria-label="AuroraMist IT Solutions, home">
+      <svg width="38" height="38" aria-hidden="true" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0b1b33"/><rect x=".5" y=".5" width="47" height="47" rx="11.5" fill="none" stroke="rgba(255,255,255,.15)"/><path d="M10 31 Q24 9 38 31" fill="none" stroke="#2dd4bf" stroke-width="3.6" stroke-linecap="round"/><path d="M14.5 31 Q24 16 33.5 31" fill="none" stroke="#3b82f6" stroke-width="3.6" stroke-linecap="round"/><path d="M19 31 Q24 23 29 31" fill="none" stroke="#8b5cf6" stroke-width="3.6" stroke-linecap="round"/><path d="M9 36.5 H39" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>
+      <span><b>AuroraMist</b><small>IT Solutions</small></span>
+    </a>
+    <div class="links">
+      <a class="opt" href="#features">What you get</a>
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#pricing">Pricing</a>
+      <a class="ph num" href="tel:+15127732866">(512) 773-2866</a>
+      <a class="callnav" href="tel:+15127732866" aria-label="Call (512) 773-2866"><svg class="i"><use href="#i-phone"/></svg></a>
+      <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn light">Free mock-up</a>
+    </div>
+  </nav>
 </header>
 
+<main>
+<!-- HERO: the AuroraMist mark, rising -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow"><span class="dot"></span> Websites for plumbers, HVAC &amp; home service pros</p>
-      <h1>Your website should be bringing you jobs — <span class="hl">not collecting dust.</span></h1>
-      <p class="sub">We build and manage your website, get you found on Google, and text back every call you miss — so you stop losing jobs to the next shop on the list. Plans from $149/month.</p>
+  <div class="wrap">
+    <h1 data-in="1">Your website should be bringing you jobs, <span class="t">not collecting dust.</span></h1>
+    <p class="sub" data-in="2">We build and manage your website, get you found on Google, and text back every call you miss, so you stop losing jobs to the next shop on the list. <b>Plans from $149/month.</b></p>
+    <div data-in="3">
       <div class="cta-row">
-        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn">Get your free mock-up</a>
-        <a href="#pricing" class="btn btn-ghost">See pricing</a>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn light" id="primary-cta">Get your free mock-up <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="tel:+15127732866" class="btn line num"><svg class="i" style="width:17px;height:17px"><use href="#i-phone"/></svg>Call (512) 773-2866</a>
       </div>
-      <p class="micro"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No setup fee</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Live in one week</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 30-day money-back</span></p>
+      <ul class="facts"><li><svg class="i"><use href="#i-check"/></svg>No setup fee</li><li><svg class="i"><use href="#i-check"/></svg>Live in one week</li><li><svg class="i"><use href="#i-check"/></svg>30-day money-back</li></ul>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="phone">
-        <div class="bar"><div class="av">AH</div><div class="who">Acme Heating &amp; Air<small>Text message</small></div></div>
-        <div class="thread">
-          <span class="sys"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 2 6 6"/><path d="m22 2-6 6"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Missed call · 7:42 PM</span>
-          <div class="b out">Hi, sorry we missed your call! This is Acme Heating &amp; Air. How can we help?</div>
-          <div class="b in">Furnace stopped working, no heat. Can someone come tomorrow?</div>
-          <div class="b out">Yes — we have a 9am opening tomorrow. Want it?</div>
-          <div class="b in">Yes please!</div>
+  </div>
+  <div class="horizon">
+    <svg class="arcs" viewBox="0 0 1400 520" aria-hidden="true">
+      <path class="draw a1" pathLength="1" stroke-width="16" d="M150 512 Q700 -260 1250 512"/>
+      <path class="draw a2" pathLength="1" stroke-width="16" d="M330 512 Q700 -60 1070 512"/>
+      <path class="draw a3" pathLength="1" stroke-width="16" d="M500 512 Q700 150 900 512"/>
+      <path class="draw ground" pathLength="1" stroke-width="16" d="M8 512 H1392"/>
+    </svg>
+    <div class="rise">
+      <div class="phone" role="img" aria-label="Example: a missed call gets an automatic text, and the job is booked by text.">
+        <div class="screen">
+          <div class="s-top"><div class="av">AH</div><div class="who">Acme Heating &amp; Air<small>Text message</small></div></div>
+          <div class="chat" id="hero-chat" aria-hidden="true">
+            <span class="sys" data-step><svg class="i"><use href="#i-missed"/></svg> Missed call · 7:42 PM</span>
+            <div class="bub out" data-step data-type="out">Hi, sorry we missed your call! This is Acme Heating &amp; Air. How can we help?</div>
+            <div class="bub in" data-step data-type="in">Furnace stopped working, no heat. Can someone come tomorrow?</div>
+            <div class="bub out" data-step data-type="out">Yes, we have a 9am opening tomorrow. Want it?</div>
+            <div class="bub in" data-step data-type="in">Yes please!</div>
+            <span class="booked" data-step><svg class="i"><use href="#i-check"/></svg> Job booked from a missed call</span>
+          </div>
         </div>
       </div>
-      <div class="booked"><span class="ok"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div>Job booked<small>from a missed call</small></div></div>
-      <p class="ex-label">Example: missed-call text-back, included in every plan</p>
     </div>
+    <p class="hero-note">Example: missed-call text-back, included in every plan</p>
   </div>
 </section>
 
-<section class="trust">
+<div class="strip">
+  <ul class="wrap" style="padding:0">
+    <li><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span>You own it<small>Your site &amp; domain, always</small></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-dollar"/></svg></span><span>No setup fee<small>One monthly price</small></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><span>30-day money-back<small>See a free mock-up first</small></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><span>Same-day changes<small>When you ask before 3pm</small></span></li>
+  </ul>
+</div>
+
+<!-- SHOWCASE -->
+<section class="s" id="features">
   <div class="wrap">
-    <div class="trust-row">
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg><span>You own it<small>Your site &amp; domain, always</small></span></div>
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg><span>No setup fee<small>One monthly price</small></span></div>
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>30-day money-back<small>See a free mock-up first</small></span></div>
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Same-day changes<small>When you ask before 3pm</small></span></div>
+    <div class="head">
+      <div><div class="tagline" aria-hidden="true"><i></i><i></i><i></i></div><h2>Everything that wins you the job, working for you</h2></div>
+      <p class="lead">Pick one and watch it work. Starter covers the essentials; Pro and Premium add the rest.</p>
     </div>
+    <div class="show">
+      <div class="tabs" role="tablist" aria-label="Features">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-google" id="t-google" data-c="teal"><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><b>Found on Google</b><span class="d">Google Business Profile setup + a fresh post every week, service + town pages, schema and listings.</span><span class="plan-tag">Every plan</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-text" id="t-text" data-c="teal"><span class="ic"><svg class="i"><use href="#i-missed"/></svg></span><b>Missed-call text-back</b><span class="d">Miss a call and the customer gets a text right away.</span><span class="plan-tag">Every plan</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-book" id="t-book" data-c="blue"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><b>Online booking</b><span class="d">Customers pick a time themselves, plus a “Text us” button.</span><span class="plan-tag">Pro</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-rev" id="t-rev" data-c="blue"><span class="ic"><svg class="i"><use href="#i-star"/></svg></span><b>More Google reviews</b><span class="d">Automatic review requests after every job, and we reply to every review.</span><span class="plan-tag">Pro</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-ai" id="t-ai" data-c="violet"><span class="ic"><svg class="i"><use href="#i-bot"/></svg></span><b>Phone answered 24/7</b><span class="d">An AI receptionist answers after hours &amp; weekends.</span><span class="plan-tag">Premium</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-rep" id="t-rep" data-c="teal"><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span><b>Monthly report</b><span class="d">How many people found you, called you, and became leads.</span><span class="plan-tag">Every plan</span></button>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="bar"><b id="stage-title"><i></i>Found on Google</b><span class="ex">Example</span></div>
+
+        <div class="panel on" role="tabpanel" id="p-google" aria-labelledby="t-google" data-demo="rank">
+          <div class="serp" aria-hidden="true">
+            <div class="serp-bar"><svg class="i"><use href="#i-search"/></svg>plumber near me</div>
+            <div class="serp-map">
+              <svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 75 C80 60 120 100 200 78 S330 40 400 60" stroke="#fff" stroke-width="10" fill="none"/><path d="M140 0 C150 40 130 80 160 120" stroke="#fff" stroke-width="7" fill="none"/><path d="M290 0 L300 120" stroke="#fff" stroke-width="5" fill="none"/><rect x="200" y="8" width="70" height="34" rx="6" fill="#d7e6dd"/></svg>
+              <i class="mpin" style="left:22%;top:50%"></i><i class="mpin" style="left:64%;top:30%"></i><i class="mpin" style="left:80%;top:72%"></i><i class="mpin you" style="left:44%;top:46%"></i>
+            </div>
+            <ol class="results">
+              <li class="res"><span class="rank">1</span><div><b>Lakeside Plumbing Co.</b><small><span class="st">★★★★☆</span> · Open</small></div><span class="call">Call</span></li>
+              <li class="res"><span class="rank">2</span><div><b>Metro Drain &amp; Sewer</b><small><span class="st">★★★★☆</span> · Closes 6 PM</small></div><span class="call">Call</span></li>
+              <li class="res you"><span class="rank">3</span><div><b>Your business</b><small><span class="st">★★★★★</span> · Open · Website</small></div><span class="call">Call</span></li>
+            </ol>
+          </div>
+          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-text" aria-labelledby="t-text" data-demo="chat">
+          <div class="mchat" aria-hidden="true">
+            <span class="sys" data-step><svg class="i"><use href="#i-missed"/></svg> Missed call · 2:10 PM</span>
+            <div class="bub out" data-step data-type="out">Sorry we missed you! What do you need help with?</div>
+            <div class="bub in" data-step data-type="in">Breaker keeps tripping in the kitchen.</div>
+            <div class="bub out" data-step data-type="out">We can come by at 4 today. Does that work?</div>
+            <div class="bub in" data-step data-type="in">Perfect, see you then</div>
+            <span class="booked" data-step><svg class="i"><use href="#i-check"/></svg> Booked</span>
+          </div>
+          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-book" aria-labelledby="t-book" data-demo="book">
+          <div class="cal" aria-hidden="true">
+            <h4>Book a visit</h4><p>Acme Plumbing · pick a time that works for you</p>
+            <div class="days"><span>Mon<b>14</b></span><span>Tue<b>15</b></span><span>Wed<b>16</b></span><span>Thu<b>17</b></span></div>
+            <div class="slots">
+              <span class="slot taken">8:00</span><span class="slot" data-s>9:00</span><span class="slot taken">8:00</span><span class="slot">10:30</span>
+              <span class="slot">1:00</span><span class="slot taken">11:00</span><span class="slot">2:30</span><span class="slot taken">1:00</span>
+            </div>
+            <div class="book-msg"><svg class="i"><use href="#i-check"/></svg>Booked: Tue 9:00 AM · Water heater check</div>
+          </div>
+          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-rev" aria-labelledby="t-rev" data-demo="reviews">
+          <div class="rev" aria-hidden="true">
+            <span class="ask">Thanks for choosing us! Mind leaving a quick review?</span>
+            <div class="gcard">
+              <div class="top"><span class="av">JM</span>New Google review</div>
+              <div class="stars"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></div>
+              <p class="rv">“Showed up same day and fixed it fast.”</p>
+              <div class="reply"><b>Reply from the owner:</b> Thanks so much, glad we could help!</div>
+            </div>
+          </div>
+          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-ai" aria-labelledby="t-ai" data-demo="ai">
+          <div class="callc" aria-hidden="true">
+            <div class="top"><b><i class="live"></i>After-hours call</b><span class="num">Sat · 11:48 PM</span></div>
+            <div class="ln"><span>AI</span><p>Thanks for calling Acme Plumbing. How can I help tonight?</p></div>
+            <div class="ln"><span>Caller</span><p>My basement drain is backing up.</p></div>
+            <div class="ln"><span>AI</span><p>I can get someone out first thing. What's your address?</p></div>
+            <div class="ln lead"><span>Sent</span><p>New lead texted to you</p></div>
+          </div>
+          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-rep" aria-labelledby="t-rep" data-demo="report">
+          <div class="rep" aria-hidden="true">
+            <div class="kpis">
+              <div class="kpi"><small>Found you</small><strong class="num" data-count="412">412</strong></div>
+              <div class="kpi"><small>Calls</small><strong class="num" data-count="38">38</strong></div>
+              <div class="kpi"><small>Texted back</small><strong class="num" data-count="9">9</strong></div>
+              <div class="kpi hl"><small>Leads</small><strong class="num" data-count="27">27</strong></div>
+            </div>
+            <svg class="chart" viewBox="0 0 560 170">
+              <g class="grid"><line x1="0" y1="20" x2="560" y2="20"/><line x1="0" y1="70" x2="560" y2="70"/><line x1="0" y1="120" x2="560" y2="120"/><line x1="0" y1="150" x2="560" y2="150"/></g>
+              <path class="l l1" pathLength="1" d="M0 120 L80 112 L160 116 L240 96 L320 84 L400 70 L480 52 L560 30"/>
+              <path class="l l2" pathLength="1" d="M0 138 L80 134 L160 128 L240 120 L320 110 L400 104 L480 92 L560 80"/>
+              <path class="l l3" pathLength="1" d="M0 146 L80 144 L160 140 L240 136 L320 128 L400 122 L480 114 L560 104"/>
+              <text x="0" y="168">Week 1</text><text x="510" y="168">Week 8</text>
+            </svg>
+            <div class="legend"><span><i style="background:var(--teal)"></i>Found you</span><span><i style="background:var(--blue)"></i>Calls</span><span><i style="background:var(--violet)"></i>Leads</span></div>
+          </div>
+          <button class="replay" type="button" data-replay><svg class="i"><use href="#i-replay"/></svg>Replay</button>
+        </div>
+        <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+    <p class="swipe-hint">Swipe to see the next one</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap split">
-    <div>
-      <p class="sec-tag">The problem</p>
+<!-- LEAKS -->
+<section class="s leaks">
+  <div class="wrap">
+    <div class="head">
       <h2>Is your website quietly losing you money?</h2>
-      <p class="lead">Most home service businesses lose jobs every week without realizing it — to competitors who are easier to find and easier to reach.</p>
+      <p class="lead">Most home service businesses lose jobs every week without realizing it, to competitors who are easier to find and easier to reach.</p>
     </div>
-    <div class="rows">
-      <div class="row"><span class="ibox"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><div><h3>Not built for phones</h3><p>Over 75% of customers check you on their phone first. If your site is hard to use on mobile, they bounce — straight to your competitor.</p></div></div>
-      <div class="row"><span class="ibox"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><div><h3>Invisible on Google</h3><p>When someone searches “plumber near me,” you don't show up. No visibility means no calls, no matter how good your work is.</p></div></div>
-      <div class="row"><span class="ibox"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 2 6 6"/><path d="m22 2-6 6"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><h3>Missed calls go to the next shop</h3><p>You're on a job and can't pick up. The customer doesn't leave a voicemail — they call someone else. No click-to-call, no text-back, no booking means lost work.</p></div></div>
+    <div class="leak-row">
+      <div class="leak"><span class="arc" aria-hidden="true"></span><span class="ic"><svg class="i"><use href="#i-mobile"/></svg></span><h3>Not built for phones</h3><p>Over 75% of customers check you on their phone first. If your site is hard to use on mobile, they bounce straight to your competitor.</p></div>
+      <div class="leak"><span class="arc" aria-hidden="true"></span><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><h3>Invisible on Google</h3><p>When someone searches “plumber near me,” you don't show up. No visibility means no calls, no matter how good your work is.</p></div>
+      <div class="leak"><span class="arc" aria-hidden="true"></span><span class="ic"><svg class="i"><use href="#i-missed"/></svg></span><h3>Missed calls go to the next shop</h3><p>You're on a job and can't pick up. The customer doesn't leave a voicemail. They call someone else. No click-to-call, no text-back, no booking means lost work.</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="center">
-      <p class="sec-tag">What you get</p>
-      <h2>A complete online presence — handled for you</h2>
-      <p class="lead">Every plan includes all of this. No tech headaches, no surprise bills.</p>
+<!-- INCLUDED -->
+<section class="s">
+  <div class="wrap incl">
+    <div class="sticky">
+      <div class="tagline" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2>A complete online presence, handled for you</h2>
+      <p class="lead" style="margin-top:20px">Every plan includes all of this. No tech headaches, no surprise bills.</p>
     </div>
-    <ul class="inc">
-      <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> A custom, mobile-first website with a sticky call button</li>
-      <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Hosting, security, backups &amp; domain — all managed, all yours</li>
-      <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Google Business Profile setup + optimization, with a fresh post every week</li>
-      <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Found on Google &amp; AI search: service + town pages, schema, directory listings</li>
-      <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Missed-call text-back: miss a call, the customer gets a text right away</li>
-      <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Instant text + email alert for every form lead</li>
-      <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> A monthly report of your calls &amp; leads</li>
-      <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Same-day changes when you ask before 3pm</li>
+    <ul>
+      <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>A custom, mobile-first website with a sticky call button</li>
+      <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Hosting, security, backups &amp; domain, all managed, all yours</li>
+      <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Google Business Profile setup + optimization, with a fresh post every week</li>
+      <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Found on Google &amp; AI search: service + town pages, schema, directory listings</li>
+      <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Missed-call text-back: miss a call, the customer gets a text right away</li>
+      <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Instant text + email alert for every form lead</li>
+      <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>A monthly report of your calls &amp; leads</li>
+      <li><span class="ck"><svg class="i"><use href="#i-check"/></svg></span>Same-day changes when you ask before 3pm</li>
     </ul>
   </div>
 </section>
 
-<section>
+<!-- HOW -->
+<section class="s" id="how" style="padding-top:0">
   <div class="wrap">
-    <div class="center">
-      <p class="sec-tag">How it works</p>
+    <div class="head">
       <h2>Three simple steps to a website that works</h2>
       <p class="lead">Your free mock-up in 48 hours. Your live site within 7 days.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Free mock-up</h3><p>A 15-minute call about your business. Within 48 hours you see a mock-up of your new homepage — free, no obligation.</p></div>
-      <div class="step"><div class="num">2</div><h3>We build it</h3><p>Like it? Your new site goes live within a week, with no setup fee. You approve everything before it's published.</p></div>
-      <div class="step"><div class="num">3</div><h3>We run it</h3><p>You get the leads, we handle the tech. Every month you get a clear report on the calls and leads your site brought in.</p></div>
+      <div class="step"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><span class="when num">48 hours</span><h3>Free mock-up</h3><p>A 15-minute call about your business. Within 48 hours you see a mock-up of your new homepage, free, no obligation.</p></div>
+      <div class="step"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><span class="when num">7 days</span><h3>We build it</h3><p>Like it? Your new site goes live within a week, with no setup fee. You approve everything before it's published.</p></div>
+      <div class="step"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><span class="when">Every month</span><h3>We run it</h3><p>You get the leads, we handle the tech. Every month you get a clear report on the calls and leads your site brought in.</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <p class="sec-tag">Why AuroraMist</p>
-    <h2>Run by a data analyst, not just a web designer</h2>
-    <p class="lead">You get numbers, not guesses — and a real person who picks up the phone.</p>
-    <div class="why">
-      <div class="panel">
-        <h3>You get numbers, not guesses.</h3>
+<!-- FOUNDER -->
+<section class="s founder-wrap">
+  <div class="wrap founder">
+    <div>
+      <div class="tagline" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2 style="color:#fff;margin-bottom:28px">Run by a data analyst, not just a web designer</h2>
+      <blockquote>“When you call, you get me, <span class="t">not a call center.</span> I build your site, watch your leads, and tell you straight what's working.”</blockquote>
+      <div class="why">
         <p>I spend my days turning data into decisions for a major company. I bring that same rigor to your website.</p>
-        <p>So you don't just get a pretty page — you get a clear monthly picture of how many people found you, called you, and became paying customers.</p>
-        <p class="hl">Few services at this price show you that.</p>
+        <p>So you don't just get a pretty page. You get a clear monthly picture of how many people found you, called you, and became paying customers. <span class="hl">Few services at this price show you that.</span></p>
       </div>
-      <div class="founder">
-        <div class="me"><img class="pic" src="farhan-kazi.jpg" width="72" height="72" alt="Farhan Kazi, founder of AuroraMist IT Solutions" loading="lazy"><div class="name">Farhan Kazi<small>Founder, AuroraMist IT Solutions</small></div></div>
-        <blockquote>“When you call, you get me — not a call center. I build your site, watch your leads, and tell you straight what's working.”</blockquote>
-        <div class="contact">
-          <a href="tel:+15127732866"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> (512) 773-2866</a>
-          <a href="mailto:farhan@auroramist.co"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> farhan@auroramist.co</a>
-        </div>
+    </div>
+    <div class="bcard">
+      <div class="who2">
+        <img src="farhan-kazi.jpg" width="96" height="96" alt="Farhan Kazi, founder of AuroraMist IT Solutions" loading="lazy">
+        <div><b>Farhan Kazi</b><span class="role">Founder, AuroraMist IT Solutions</span></div>
+      </div>
+      <p class="tagl">You get numbers, not guesses, and a real person who picks up the phone.</p>
+      <div class="rows">
+        <a class="num" href="tel:+15127732866"><svg class="i"><use href="#i-phone"/></svg>(512) 773-2866</a>
+        <a href="mailto:farhan@auroramist.co"><svg class="i"><use href="#i-mail"/></svg>farhan@auroramist.co</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="pricing">
+<!-- PRICING -->
+<section class="s" id="pricing">
   <div class="wrap">
-    <div class="center">
-      <p class="sec-tag">Simple pricing</p>
+    <div class="head">
       <h2>Pick the plan that fits your shop</h2>
       <p class="lead">No setup fee on any plan. See a free mock-up of your new site before you pay anything.</p>
     </div>
     <div class="plans">
-      <div class="plan">
-        <h3>Starter</h3>
-        <p class="tag">Get found. Never miss a call.</p>
-        <div class="amt">$149<span>/month</span></div>
+      <article class="plan" data-plan="starter" aria-labelledby="p1">
+        <div class="cap" aria-hidden="true"></div>
+        <h3 id="p1">Starter</h3>
+        <p class="for">Get found. Never miss a call.</p>
+        <div class="amt num">$149<small>/month</small></div>
         <ul>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Custom website, hosting &amp; domain</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Google Business Profile setup + weekly post</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Found on Google &amp; AI search</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Missed-call text-back</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Instant alerts for form leads</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Monthly calls &amp; leads report</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Same-day changes (before 3pm)</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Custom website, hosting &amp; domain</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Google Business Profile setup + weekly post</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Found on Google &amp; AI search</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Missed-call text-back</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Instant alerts for form leads</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Monthly calls &amp; leads report</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Same-day changes (before 3pm)</li>
         </ul>
-        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn btn-ghost">Get my free mock-up</a>
-      </div>
-      <div class="plan pop">
-        <span class="ribbon">Most popular</span>
-        <h3>Pro</h3>
-        <p class="tag">More reviews. More booked jobs.</p>
-        <div class="amt">$249<span>/month</span></div>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn dark">Get my free mock-up</a>
+      </article>
+      <article class="plan" data-plan="pro" data-on aria-labelledby="p2">
+        <div class="cap" aria-hidden="true"></div>
+        <span class="pill">Most popular</span>
+        <h3 id="p2">Pro</h3>
+        <p class="for">More reviews. More booked jobs.</p>
+        <div class="amt num">$249<small>/month</small></div>
         <ul>
           <li class="head">Everything in Starter, plus:</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Automatic Google review requests after every job</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> We reply to every Google review</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Booked-job report: see the jobs &amp; dollars your site won</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Online booking + “Text us” button</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Form leads get a text back in 60 seconds</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Automatic follow-up for leads that don't book</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Call tracking</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Automatic Google review requests after every job</li>
+          <li><svg class="i"><use href="#i-check"/></svg>We reply to every Google review</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Booked-job report: see the jobs &amp; dollars your site won</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Online booking + “Text us” button</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Form leads get a text back in 60 seconds</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Automatic follow-up for leads that don't book</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Call tracking</li>
         </ul>
-        <p class="guar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span><b>5 leads in 60 days</b>, or your 3rd month is free.</span></p>
-        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn">Get my free mock-up</a>
-      </div>
-      <div class="plan">
-        <h3>Premium</h3>
-        <p class="tag">Your phone answered 24/7.</p>
-        <div class="amt">$499<span>/month</span></div>
+        <p class="guar"><svg class="i"><use href="#i-shield"/></svg><span><b>5 leads in 60 days</b>, or your 3rd month is free.</span></p>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn dark">Get my free mock-up</a>
+      </article>
+      <article class="plan" data-plan="premium" aria-labelledby="p3">
+        <div class="cap" aria-hidden="true"></div>
+        <h3 id="p3">Premium</h3>
+        <p class="for">Your phone answered 24/7.</p>
+        <div class="amt num">$499<small>/month</small></div>
         <ul>
           <li class="head">Everything in Pro, plus:</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> AI receptionist answers after hours &amp; weekends</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> 2 new SEO pages every month</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Seasonal tune-up texts to past customers</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Quote follow-up texts</li>
-          <li><span class="check"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Quarterly strategy call</li>
+          <li><svg class="i"><use href="#i-check"/></svg>AI receptionist answers after hours &amp; weekends</li>
+          <li><svg class="i"><use href="#i-check"/></svg>2 new SEO pages every month</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Seasonal tune-up texts to past customers</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Quote follow-up texts</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Quarterly strategy call</li>
         </ul>
-        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn btn-ghost">Get my free mock-up</a>
-      </div>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn dark">Get my free mock-up</a>
+      </article>
     </div>
-    <div class="terms-row">
-      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No setup fee</span>
-      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Free mock-up first</span>
-      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 30-day money-back</span>
-      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 3-month minimum, then cancel anytime</span>
-      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> You own your site &amp; domain</span>
+    <div class="picker" role="group" aria-label="What do you need most?">
+      <span>What do you need most?</span>
+      <button type="button" data-pick="starter" aria-pressed="false">Get found &amp; catch missed calls</button>
+      <button type="button" data-pick="pro" aria-pressed="true">More reviews &amp; booked jobs</button>
+      <button type="button" data-pick="premium" aria-pressed="false">Phone answered after hours</button>
     </div>
+    <ul class="terms">
+      <li><svg class="i"><use href="#i-check"/></svg>No setup fee</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Free mock-up first</li>
+      <li><svg class="i"><use href="#i-check"/></svg>30-day money-back</li>
+      <li><svg class="i"><use href="#i-check"/></svg>3-month minimum, then cancel anytime</li>
+      <li><svg class="i"><use href="#i-check"/></svg>You own your site &amp; domain</li>
+    </ul>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="center">
-      <p class="sec-tag">Questions</p>
+<!-- FAQ -->
+<section class="s" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div class="sticky">
       <h2>Good questions, straight answers</h2>
-      <p class="lead">Anything else? Call or text (512) 773-2866.</p>
+      <p class="lead" style="margin-top:20px">Anything else? Call or text <a class="num" href="tel:+15127732866">(512) 773-2866</a>.</p>
     </div>
-    <div class="faq">
-      <details open><summary>Do I own my website?</summary><p>Yes — always. The domain and the site are yours. If you ever leave, you keep everything.</p></details>
-      <details><summary>What if I already have a website?</summary><p>We'll rebuild or improve it. Most of our clients come to us with an old site that isn't bringing in business.</p></details>
-      <details><summary>How long until it's live?</summary><p>Within one week of starting. We move fast so you start getting value right away.</p></details>
-      <details><summary>Is there a setup fee?</summary><p>No. You pay your monthly plan price — that's it. No surprises.</p></details>
-      <details><summary>Which plan should I pick?</summary><p>Most shops pick Pro. Starter gets you found and catches missed calls. Pro adds the things that win more jobs: more Google reviews, faster follow-up, and a report that shows the jobs and dollars your site brought in.</p></details>
-      <details><summary>How does the 60-day guarantee work?</summary><p>On Pro and Premium: if we don't bring you at least 5 leads in your first 60 days, your 3rd month is free. A lead is a call, text or form from your website or Google profile, or a missed caller who replies to our text. Our tracking counts them, and you see every one in your report.</p></details>
-      <details><summary>What if I don't like it?</summary><p>You see a free mock-up before you pay anything. After launch, if you're not happy in the first 30 days, you get your money back.</p></details>
-      <details><summary>What areas do you serve?</summary><p>We're based in Ohio and Texas and serve home service businesses across both — and remotely anywhere in the US.</p></details>
+    <div class="qa">
+      <details open><summary>Do I own my website?<span class="pm" aria-hidden="true"></span></summary><p>Yes, always. The domain and the site are yours. If you ever leave, you keep everything.</p></details>
+      <details><summary>What if I already have a website?<span class="pm" aria-hidden="true"></span></summary><p>We'll rebuild or improve it. Most of our clients come to us with an old site that isn't bringing in business.</p></details>
+      <details><summary>How long until it's live?<span class="pm" aria-hidden="true"></span></summary><p>Within one week of starting. We move fast so you start getting value right away.</p></details>
+      <details><summary>Is there a setup fee?<span class="pm" aria-hidden="true"></span></summary><p>No. You pay your monthly plan price, and that's it.</p></details>
+      <details><summary>Which plan should I pick?<span class="pm" aria-hidden="true"></span></summary><p>Most shops pick Pro. Starter gets you found and catches missed calls. Pro adds the things that win more jobs: more Google reviews, faster follow-up, and a report that shows the jobs and dollars your site brought in.</p></details>
+      <details><summary>How does the 60-day guarantee work?<span class="pm" aria-hidden="true"></span></summary><p>On Pro and Premium: if we don't bring you at least 5 leads in your first 60 days, your 3rd month is free. A lead is a call, text or form from your website or Google profile, or a missed caller who replies to our text. Our tracking counts them, and you see every one in your report.</p></details>
+      <details><summary>What if I don't like it?<span class="pm" aria-hidden="true"></span></summary><p>You see a free mock-up before you pay anything. After launch, if you're not happy in the first 30 days, you get your money back.</p></details>
+      <details><summary>What areas do you serve?<span class="pm" aria-hidden="true"></span></summary><p>We're based in Ohio and Texas and serve home service businesses across both, and remotely anywhere in the US.</p></details>
     </div>
   </div>
 </section>
 
-<section id="audit" style="padding-bottom:0">
-  <div class="cta-band">
+<!-- CLOSE -->
+<section class="close" id="audit">
+  <div class="wrap">
     <h2>Ready to stop losing customers to a bad website?</h2>
-    <p>Book a free 15-minute call. We'll show you what's costing you jobs and build you a free mock-up — no pressure, no obligation.</p>
-    <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn">Get your free mock-up</a>
+    <p>Book a free 15-minute call. We'll show you what's costing you jobs and build you a free mock-up. No pressure, no obligation.</p>
+    <div class="cta-row">
+      <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn light">Get your free mock-up <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a href="tel:+15127732866" class="btn line num">Call (512) 773-2866</a>
+    </div>
+  </div>
+  <div class="horizon" aria-hidden="true">
+    <svg class="arcs" viewBox="0 0 1400 520" style="width:min(900px,110%)">
+      <path class="a1" stroke-width="18" d="M150 512 Q700 -260 1250 512"/>
+      <path class="a2" stroke-width="18" d="M330 512 Q700 -60 1070 512"/>
+      <path class="a3" stroke-width="18" d="M500 512 Q700 150 900 512"/>
+      <path class="ground" stroke-width="18" d="M8 512 H1392"/>
+    </svg>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot">
     <div>© 2026 AuroraMist IT Solutions LLC · Texas &amp; Ohio</div>
-    <div>
-      <a href="mailto:farhan@auroramist.co">farhan@auroramist.co</a> &nbsp;·&nbsp;
-      <a href="tel:+15127732866">(512) 773-2866</a>
-    </div>
+    <div><a href="mailto:farhan@auroramist.co">farhan@auroramist.co</a> · <a class="num" href="tel:+15127732866">(512) 773-2866</a></div>
   </div>
 </footer>
 
-<!-- Cal.com booking — POPUP (element-click). Facade: embed.js is NOT loaded on pageload.
-     On DOMContentLoaded we init Cal so the data-cal-* CTAs open Cal's own modal popup. On the
-     first sign of intent (hover / tap / scroll / focus) we warm the popup so it's ready by click
-     time without competing with the page's LCP. Each CTA keeps an href to the public Cal page as
-     a no-JS fallback; onclick="return false" stops the link navigating so only the popup opens. -->
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "15min", { origin: "https://app.cal.com" });
-    Cal.ns["15min"]("ui", { hideEventTypeDetails: false, layout: "month_view" });
+(function(){
+  var d=document.documentElement, reduce=!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header=document.getElementById('top');
+  function onScroll(){ header.classList.toggle('solid', scrollY>40) }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 
-    // Warm the popup on first sign of intent so it's ready by click time.
-    var calPreloaded = false;
-    function preloadCal() {
-      if (calPreloaded) return;
-      calPreloaded = true;
-      Cal.ns["15min"]("preload", { calLink: "auroramistitsolutions/15min", type: "modal", prerenderIframe: true });
-    }
-    ["pointerover", "touchstart", "focusin", "scroll"].forEach(function (evt) {
-      window.addEventListener(evt, preloadCal, { once: true, passive: true });
+  // Plan picker
+  var plans=document.querySelectorAll('[data-plan]'), picks=document.querySelectorAll('[data-pick]');
+  picks.forEach(function(b){b.addEventListener('click',function(){
+    picks.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    plans.forEach(function(p){ p.dataset.plan===b.dataset.pick ? p.setAttribute('data-on','') : p.removeAttribute('data-on') });
+  })});
+
+  // ---- demo players (each shows its finished state without motion) ----
+  function chatPlayer(box){
+    var steps=[].slice.call(box.querySelectorAll('[data-step]')), run=0;
+    function reset(){ steps.forEach(function(s){s.classList.add('wait');s.classList.remove('is-typing')}) }
+    return async function(){
+      var me=++run; reset(); await wait(400);
+      for(var k=0;k<steps.length;k++){
+        if(me!==run) return;
+        var s=steps[k], type=s.getAttribute('data-type');
+        if(type){ s.classList.add('is-typing'); await wait(type==='out'?650:850); s.classList.remove('is-typing'); if(me!==run){ return } }
+        s.classList.remove('wait'); await wait(type?360:480);
+      }
+    };
+  }
+  function rankPlayer(p){
+    var list=p.querySelector('.results'), serp=p.querySelector('.serp'), orig=[].slice.call(list.children), run=0;
+    function setRanks(){ [].forEach.call(list.children,function(li,i){li.querySelector('.rank').textContent=i+1}) }
+    return async function(){
+      var me=++run; serp.classList.remove('done'); orig.forEach(function(li){li.style.transform='';li.style.transition='';list.appendChild(li)}); setRanks();
+      await wait(700); if(me!==run) return;
+      var first=new Map(); orig.forEach(function(li){first.set(li,li.getBoundingClientRect().top)});
+      list.insertBefore(list.querySelector('.you'),list.firstChild); setRanks();
+      orig.forEach(function(li){ var dy=first.get(li)-li.getBoundingClientRect().top; li.style.transition='none'; li.style.transform='translateY('+dy+'px)'; });
+      void list.offsetWidth;
+      orig.forEach(function(li){ li.style.transition='transform 1100ms cubic-bezier(.77,0,.175,1)'; li.style.transform=''; });
+      await wait(900); serp.classList.add('done');
+    };
+  }
+  function countUp(el){ var to=+el.dataset.count, t0=performance.now(); (function f(t){ var p=Math.min(1,(t-t0)/1300), e=1-Math.pow(1-p,4); el.textContent=Math.round(to*e); if(p<1) requestAnimationFrame(f) })(t0) }
+  var makers={
+    rank:rankPlayer,
+    chat:function(p){return chatPlayer(p.querySelector('.mchat'))},
+    book:function(p){var slot=p.querySelector('[data-s]'), msg=p.querySelector('.book-msg'); return async function(){ slot.classList.remove('pick'); msg.classList.remove('on'); await wait(700); slot.classList.add('pick'); await wait(450); msg.classList.add('on') }},
+    reviews:function(p){var stars=p.querySelectorAll('.stars svg'), rv=p.querySelector('.rv'), rep=p.querySelector('.reply'); return async function(){ stars.forEach(function(s){s.classList.remove('on')}); rv.classList.remove('on'); rep.classList.remove('on'); await wait(500); for(var i=0;i<stars.length;i++){ stars[i].classList.add('on'); await wait(130) } await wait(200); rv.classList.add('on'); await wait(800); rep.classList.add('on') }},
+    ai:function(p){var lines=p.querySelectorAll('.ln'), c=p.querySelector('.callc'); return async function(){ c.classList.add('playing'); lines.forEach(function(l){l.classList.add('wait')}); await wait(400); for(var i=0;i<lines.length;i++){ lines[i].classList.remove('wait'); await wait(1000) } c.classList.remove('playing') }},
+    report:function(p){return function(){ p.classList.remove('played'); void p.offsetWidth; p.classList.add('played'); p.querySelectorAll('[data-count]').forEach(countUp) }}
+  };
+
+  // ---- feature tabs ----
+  var tabs=[].slice.call(document.querySelectorAll('.tab')), panels={}, stage=document.getElementById('stage'), title=document.getElementById('stage-title');
+  var colors={teal:'var(--teal)',blue:'var(--blue)',violet:'var(--violet)'};
+  document.querySelectorAll('.panel').forEach(function(p){
+    panels[p.id]=p;
+    if(!reduce){ p._play=makers[p.dataset.demo](p); }
+    else if(p.dataset.demo==='report'||p.dataset.demo==='reviews'||p.dataset.demo==='book'){ p.classList.add('played'); p.querySelectorAll('.stars svg').forEach(function(s){s.classList.add('on')}); p.querySelectorAll('.rv,.reply,.book-msg').forEach(function(x){x.classList.add('on')}); var s=p.querySelector('[data-s]'); s&&s.classList.add('pick') }
+    var rb=p.querySelector('[data-replay]'); if(rb){ if(reduce) rb.hidden=true; else rb.addEventListener('click',function(){p._play()}) }
+  });
+  var dots=[].slice.call(document.querySelectorAll('#dots i')), tabRow=document.querySelector('.tabs');
+  function select(tab,focus,dir){
+    var from=tabs.findIndex(function(t){return t.getAttribute('aria-selected')==='true'}), to=tabs.indexOf(tab);
+    if(dir==null) dir= to>from?1:(to<from?-1:0);
+    stage.style.setProperty('--dir', innerWidth<=1040?dir:0);
+    dots.forEach(function(d,k){d.classList.toggle('on',k===to)});
+    tabs.forEach(function(t){ var on=t===tab; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1 });
+    Object.keys(panels).forEach(function(id){ panels[id].classList.toggle('on', id===tab.getAttribute('aria-controls')) });
+    title.lastChild.textContent=tab.querySelector('b').textContent;
+    stage.style.setProperty('--c',colors[tab.dataset.c]);
+    if(focus) tab.focus();
+    var p=panels[tab.getAttribute('aria-controls')]; p._play && p._play();
+    if(innerWidth<=1040){ var x=tab.offsetLeft-(tabRow.clientWidth-tab.offsetWidth)/2; tabRow.scrollTo({left:x,behavior:reduce?'auto':'smooth'}) }
+  }
+  tabs.forEach(function(t,i){
+    t.tabIndex=i?-1:0;
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var k=e.key, n=null;
+      if(k==='ArrowDown'||k==='ArrowRight') n=tabs[(i+1)%tabs.length];
+      if(k==='ArrowUp'||k==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){ e.preventDefault(); select(n,true) }
     });
   });
-</script>
+  stage.style.setProperty('--c','var(--teal)');
 
+  // Swipe the stage left/right to move between features (distance or a quick flick)
+  var sx=0, sy=0, st=0, tracking=false;
+  stage.addEventListener('touchstart',function(e){ if(e.touches.length!==1) return; tracking=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now() },{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(!tracking) return; tracking=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy, v=Math.abs(dx)/Math.max(1,Date.now()-st);
+    if(Math.abs(dx)<Math.abs(dy)*1.3) return;
+    if(Math.abs(dx)<50 && v<0.4) return;
+    var cur=tabs.findIndex(function(x){return x.getAttribute('aria-selected')==='true'});
+    var next=dx<0?Math.min(tabs.length-1,cur+1):Math.max(0,cur-1);
+    if(next!==cur) select(tabs[next],false,dx<0?1:-1);
+  },{passive:true});
+  stage.addEventListener('touchcancel',function(){tracking=false},{passive:true});
+
+  if(reduce) return;
+  d.classList.add('js'); void d.offsetWidth; setTimeout(function(){d.classList.add('go')},50);
+  setTimeout(chatPlayer(document.getElementById('hero-chat')),2000);
+  // first feature plays when the showcase comes into view
+  var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); var p=document.querySelector('.panel.on'); p._play&&p._play() } },{threshold:.35});
+  io.observe(stage);
+  // hide hero chat until it plays
+  document.querySelectorAll('#hero-chat [data-step]').forEach(function(s){s.classList.add('wait')});
+  document.querySelectorAll('.panel .mchat [data-step]').forEach(function(s){s.classList.add('wait')});
+})();
+
+// Cal.com booking popup, loaded lazily (facade). CTAs keep an href fallback.
+document.addEventListener("DOMContentLoaded", function () {
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "15min", { origin: "https://app.cal.com" });
+  Cal.ns["15min"]("ui", { hideEventTypeDetails: false, layout: "month_view" });
+  var calPreloaded = false;
+  function preloadCal() {
+    if (calPreloaded) return;
+    calPreloaded = true;
+    Cal.ns["15min"]("preload", { calLink: "auroramistitsolutions/15min", type: "modal", prerenderIframe: true });
+  }
+  ["pointerover", "touchstart", "focusin", "scroll"].forEach(function (evt) {
+    window.addEventListener(evt, preloadCal, { once: true, passive: true });
+  });
+});
+</script>
 </body>
 </html>

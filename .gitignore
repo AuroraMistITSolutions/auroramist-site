@@ -1,0 +1,6 @@
+.DS_Store
+# local design-tool workspaces (screenshots, archived drafts, briefs) - not part of the website
+.impeccable/
+.taste-skill/
+PRODUCT.md
+DESIGN.md
