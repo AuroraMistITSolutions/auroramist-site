@@ -390,8 +390,10 @@
   .plan h3{font-size:28px}
   .plan .for{color:var(--ink-3);margin:6px 0 22px}
   .amt{font:800 clamp(54px,5vw,72px)/1 var(--display);letter-spacing:-.055em}
-  .first{align-self:flex-start;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--ci);background:var(--cb);padding:5px 12px;border-radius:99px}
-  .first b{font-weight:800}
+  .price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .was{font:700 26px/1 var(--display);color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#ef4444}
+  .price .amt{color:var(--ci)}
+  .first{align-self:flex-start;margin-top:12px;font-size:14px;font-weight:650;color:var(--ci);background:var(--cb);padding:5px 12px;border-radius:99px}
   .amt small{font:500 16px var(--body);letter-spacing:0;color:var(--ink-3);margin-left:6px}
   .plan ul{list-style:none;flex:1;margin:24px 0 26px;padding-top:20px;border-top:1px solid var(--line)}
   .plan li{display:flex;gap:11px;margin-bottom:11px;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
@@ -779,8 +781,8 @@
         <div class="cap" aria-hidden="true"></div>
         <h3 id="p1">Starter</h3>
         <p class="for">Get found. Never miss a call.</p>
-        <div class="amt num">$199<small>/month</small></div>
-        <p class="first"><b>$149</b> your first month</p>
+        <div class="price"><s class="was num">$199</s><div class="amt num">$149<small>/month</small></div></div>
+        <p class="first">First-month offer · then $199/mo</p>
         <ul>
           <li><svg class="i"><use href="#i-check"/></svg>Custom website, hosting &amp; domain</li>
           <li><svg class="i"><use href="#i-check"/></svg>Google Business Profile setup + weekly post</li>
@@ -797,8 +799,8 @@
         <span class="pill">Most popular</span>
         <h3 id="p2">Pro</h3>
         <p class="for">More reviews. More booked jobs.</p>
-        <div class="amt num">$349<small>/month</small></div>
-        <p class="first"><b>$249</b> your first month</p>
+        <div class="price"><s class="was num">$349</s><div class="amt num">$249<small>/month</small></div></div>
+        <p class="first">First-month offer · then $349/mo</p>
         <ul>
           <li class="head">Everything in Starter, plus:</li>
           <li><svg class="i"><use href="#i-check"/></svg>Automatic Google review requests after every job</li>
@@ -816,7 +818,8 @@
         <div class="cap" aria-hidden="true"></div>
         <h3 id="p3">Premium</h3>
         <p class="for">Your phone answered 24/7.</p>
-        <div class="amt num">$599<small>/month</small></div>
+        <div class="price"><s class="was num">$599</s><div class="amt num">$499<small>/month</small></div></div>
+        <p class="first">First-month offer · then $599/mo</p>
         <ul>
           <li class="head">Everything in Pro, plus:</li>
           <li><svg class="i"><use href="#i-check"/></svg>AI receptionist answers after hours &amp; weekends</li>
@@ -855,7 +858,7 @@
       <details open><summary>Do I own my website?<span class="pm" aria-hidden="true"></span></summary><p>Yes, always. The domain and the site are yours. If you ever leave, you keep everything.</p></details>
       <details><summary>What if I already have a website?<span class="pm" aria-hidden="true"></span></summary><p>We'll rebuild or improve it. Most of our clients come to us with an old site that isn't bringing in business.</p></details>
       <details><summary>How long until it's live?<span class="pm" aria-hidden="true"></span></summary><p>Within one week of starting. We move fast so you start getting value right away.</p></details>
-      <details><summary>Is there a contract?<span class="pm" aria-hidden="true"></span></summary><p>No. Plans are month to month and you can cancel anytime. Your first month is $149 on Starter and $249 on Pro, and you get a 30-day money-back guarantee.</p></details>
+      <details><summary>Is there a contract?<span class="pm" aria-hidden="true"></span></summary><p>No. Plans are month to month and you can cancel anytime. Your first month is $149 on Starter, $249 on Pro and $499 on Premium, and you get a 30-day money-back guarantee.</p></details>
       <details><summary>Is there a setup fee?<span class="pm" aria-hidden="true"></span></summary><p>No. You pay your monthly plan price, and that's it.</p></details>
       <details><summary>Which plan should I pick?<span class="pm" aria-hidden="true"></span></summary><p>Most shops pick Pro. Starter gets you found and catches missed calls. Pro adds the things that win more jobs: more Google reviews, faster follow-up, and a report that shows the jobs and dollars your site brought in.</p></details>
       <details><summary>How does the 60-day guarantee work?<span class="pm" aria-hidden="true"></span></summary><p>On Pro and Premium: if we don't bring you at least 5 leads in your first 60 days, your 3rd month is free. A lead is a call, text or form from your website or Google profile, or a missed caller who replies to our text. Our tracking counts them, and you see every one in your report.</p></details>
