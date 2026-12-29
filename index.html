@@ -28,10 +28,7 @@
 <meta name="twitter:description" content="Modern websites built and managed for home service businesses — plans from $149/month. Free website audit.">
 <meta name="twitter:image" content="https://auroramist.co/favicon-512.png">
 
-<link rel="preconnect" href="https://app.cal.com">
-<link rel="preconnect" href="https://cal.com">
 <link rel="dns-prefetch" href="https://app.cal.com">
-<link rel="dns-prefetch" href="https://cal.com">
 <link rel="preload" href="assets/fonts/figtree/latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/public-sans/latin.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -394,7 +391,7 @@
   .plan li .i{width:17px;height:17px;margin-top:3px;color:var(--ci);stroke-width:2.8}
   .plan li.head{font-weight:650;color:var(--ink)}
   .plan .btn{width:100%}
-  .plan .pill{position:absolute;top:30px;right:26px;font:700 13px var(--display);color:#fff;background:var(--blue);padding:6px 12px;border-radius:99px}
+  .plan .pill{position:absolute;top:30px;right:26px;font:700 13px var(--display);color:#fff;background:#1d4ed8;padding:6px 12px;border-radius:99px}
   .guar{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:13px 15px;margin:-10px 0 22px;font-size:14.5px;line-height:1.45;background:var(--cb);color:var(--ink)}
   .guar .i{width:19px;height:19px;color:var(--ci)}
   .plan[data-on]{transform:translateY(-10px);box-shadow:inset 0 0 0 2px var(--c),0 30px 60px -30px rgba(11,27,51,.45)}
@@ -526,7 +523,7 @@
       <a class="opt" href="#pricing">Pricing</a>
       <a class="ph num" href="tel:+15127732866">(512) 773-2866</a>
       <a class="callnav" href="tel:+15127732866" aria-label="Call (512) 773-2866"><svg class="i"><use href="#i-phone"/></svg></a>
-      <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn light">Free mock-up</a>
+      <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return calOpen()" class="btn light">Free mock-up</a>
     </div>
   </nav>
 </header>
@@ -539,7 +536,7 @@
     <p class="sub" data-in="2">We build and manage your website, get you found on Google, and text back every call you miss, so you stop losing jobs to the next shop on the list. <b>Plans from $149/month.</b></p>
     <div data-in="3">
       <div class="cta-row">
-        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn light" id="primary-cta">Get your free mock-up <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return calOpen()" class="btn light" id="primary-cta">Get your free mock-up <svg class="i"><use href="#i-arrow"/></svg></a>
         <a href="tel:+15127732866" class="btn line num"><svg class="i" style="width:17px;height:17px"><use href="#i-phone"/></svg>Call (512) 773-2866</a>
       </div>
       <ul class="facts"><li><svg class="i"><use href="#i-check"/></svg>No setup fee</li><li><svg class="i"><use href="#i-check"/></svg>Live in one week</li><li><svg class="i"><use href="#i-check"/></svg>30-day money-back</li></ul>
@@ -757,7 +754,7 @@
       <p class="tagl">You get numbers, not guesses, and a real person who picks up the phone.</p>
       <div class="rows">
         <a class="num" href="tel:+15127732866"><svg class="i"><use href="#i-phone"/></svg>(512) 773-2866</a>
-        <a href="mailto:farhan@auroramist.co"><svg class="i"><use href="#i-mail"/></svg>farhan@auroramist.co</a>
+        <!--email_off--><a href="mailto:farhan@auroramist.co"><svg class="i"><use href="#i-mail"/></svg>farhan@auroramist.co</a><!--/email_off-->
       </div>
     </div>
   </div>
@@ -785,7 +782,7 @@
           <li><svg class="i"><use href="#i-check"/></svg>Monthly calls &amp; leads report</li>
           <li><svg class="i"><use href="#i-check"/></svg>Same-day changes (before 3pm)</li>
         </ul>
-        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn dark">Get my free mock-up</a>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return calOpen()" class="btn dark">Get my free mock-up</a>
       </article>
       <article class="plan" data-plan="pro" data-on aria-labelledby="p2">
         <div class="cap" aria-hidden="true"></div>
@@ -804,7 +801,7 @@
           <li><svg class="i"><use href="#i-check"/></svg>Call tracking</li>
         </ul>
         <p class="guar"><svg class="i"><use href="#i-shield"/></svg><span><b>5 leads in 60 days</b>, or your 3rd month is free.</span></p>
-        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn dark">Get my free mock-up</a>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return calOpen()" class="btn dark">Get my free mock-up</a>
       </article>
       <article class="plan" data-plan="premium" aria-labelledby="p3">
         <div class="cap" aria-hidden="true"></div>
@@ -819,7 +816,7 @@
           <li><svg class="i"><use href="#i-check"/></svg>Quote follow-up texts</li>
           <li><svg class="i"><use href="#i-check"/></svg>Quarterly strategy call</li>
         </ul>
-        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn dark">Get my free mock-up</a>
+        <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return calOpen()" class="btn dark">Get my free mock-up</a>
       </article>
     </div>
     <div class="picker" role="group" aria-label="What do you need most?">
@@ -864,7 +861,7 @@
     <h2>Ready to stop losing customers to a bad website?</h2>
     <p>Book a free 15-minute call. We'll show you what's costing you jobs and build you a free mock-up. No pressure, no obligation.</p>
     <div class="cta-row">
-      <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return false" class="btn light">Get your free mock-up <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a href="https://cal.com/auroramistitsolutions/15min" data-cal-link="auroramistitsolutions/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view"}' onclick="return calOpen()" class="btn light">Get your free mock-up <svg class="i"><use href="#i-arrow"/></svg></a>
       <a href="tel:+15127732866" class="btn line num">Call (512) 773-2866</a>
     </div>
   </div>
@@ -882,7 +879,7 @@
 <footer>
   <div class="wrap foot">
     <div>© 2026 AuroraMist IT Solutions LLC · Texas &amp; Ohio</div>
-    <div><a href="mailto:farhan@auroramist.co">farhan@auroramist.co</a> · <a class="num" href="tel:+15127732866">(512) 773-2866</a></div>
+    <div><!--email_off--><a href="mailto:farhan@auroramist.co">farhan@auroramist.co</a><!--/email_off--> · <a class="num" href="tel:+15127732866">(512) 773-2866</a></div>
   </div>
 </footer>
 
@@ -998,21 +995,38 @@
   document.querySelectorAll('.panel .mchat [data-step]').forEach(function(s){s.classList.add('wait')});
 })();
 
-// Cal.com booking popup, loaded lazily (facade). CTAs keep an href fallback.
-document.addEventListener("DOMContentLoaded", function () {
-  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-  Cal("init", "15min", { origin: "https://app.cal.com" });
-  Cal.ns["15min"]("ui", { hideEventTypeDetails: false, layout: "month_view" });
-  var calPreloaded = false;
-  function preloadCal() {
-    if (calPreloaded) return;
-    calPreloaded = true;
-    Cal.ns["15min"]("preload", { calLink: "auroramistitsolutions/15min", type: "modal", prerenderIframe: true });
+// Cal.com booking popup, loaded lazily (facade): embed.js is fetched on first
+// interaction, never during initial load. CTAs keep an href fallback.
+(function () {
+  var booted = false;
+  function boot() {
+    if (booted) return;
+    booted = true;
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "15min", { origin: "https://app.cal.com" });
+    var tag = document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+    if (tag) tag.addEventListener("load", function () {
+      window.calReady = true;
+      // Warm the booking iframe only if the user hasn't already opened it.
+      if (!calOpen.queued) Cal.ns["15min"]("preload", { calLink: "auroramistitsolutions/15min", type: "modal", prerenderIframe: true });
+    });
+    Cal.ns["15min"]("ui", { hideEventTypeDetails: false, layout: "month_view" });
   }
-  ["pointerover", "touchstart", "focusin", "scroll"].forEach(function (evt) {
-    window.addEventListener(evt, preloadCal, { once: true, passive: true });
+  // Once embed.js has loaded, its own [data-cal-link] click handler opens the modal.
+  // A click before that would be lost, so queue the modal explicitly.
+  window.calOpen = function () {
+    if (window.calReady) return false;
+    boot();
+    if (!calOpen.queued) {
+      calOpen.queued = true;
+      Cal.ns["15min"]("modal", { calLink: "auroramistitsolutions/15min", config: { layout: "month_view" } });
+    }
+    return false;
+  };
+  ["pointerover", "touchstart", "focusin", "scroll", "keydown"].forEach(function (evt) {
+    window.addEventListener(evt, boot, { once: true, passive: true });
   });
-});
+})();
 </script>
 </body>
 </html>
